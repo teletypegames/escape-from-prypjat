@@ -154,7 +154,7 @@ try_up_down:
         lda joy
         and #J_UP
         beq .down
-        lda #10
+        lda #PROBE_MID
         jsr probe_y
         jsr tile_at
         and #F_LADDER
@@ -166,7 +166,7 @@ try_up_down:
         lda joy_new
         and #J_UP
         beq .rts
-        lda #12
+        lda #PROBE_DOOR
         jsr probe_y
         jsr tile_at
         and #F_DOOR
@@ -543,7 +543,7 @@ climb_update:
         jmp .still
 +       inc hero_y
 .on_ladder:
-        lda #10
+        lda #PROBE_MID
         jsr probe_y
         jsr tile_at
         and #F_LADDER
@@ -600,26 +600,36 @@ hero_place:
         clc
         adc #SPR_X0
         sta SPRX0 + SP_HERO_SKIN * 2
-        sta SPRX0 + SP_HERO_BODY * 2
+        sta SPRX0 + SP_HERO_UPPER * 2
+        sta SPRX0 + SP_HERO_LOWER * 2
         lda hero_xh
         adc #0
         and #1
         beq +
-        lda #(1 << SP_HERO_SKIN) | (1 << SP_HERO_BODY)
+        lda #(1 << SP_HERO_SKIN) | (1 << SP_HERO_UPPER) | (1 << SP_HERO_LOWER)
 +       sta SPRMSB
         lda hero_y
         clc
         adc #SPR_Y0
         sta SPRY0 + SP_HERO_SKIN * 2
-        sta SPRY0 + SP_HERO_BODY * 2
+        sta SPRY0 + SP_HERO_UPPER * 2
+        adc #UPPER_H
+        sta SPRY0 + SP_HERO_LOWER * 2
         lda hero_dir
         beq +
         lda #HERO_FRAMES
 +       clc
         adc hero_frame
+        tax
+        clc
         adc #SPR_BASE + SB_HERO_SKIN
         sta SPRPTR + SP_HERO_SKIN
-        sec
-        sbc #SB_HERO_SKIN - SB_HERO_BODY
-        sta SPRPTR + SP_HERO_BODY
+        txa
+        clc
+        adc #SPR_BASE + SB_HERO_UPPER
+        sta SPRPTR + SP_HERO_UPPER
+        txa
+        clc
+        adc #SPR_BASE + SB_HERO_LOWER
+        sta SPRPTR + SP_HERO_LOWER
         rts

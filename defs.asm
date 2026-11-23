@@ -39,7 +39,7 @@ CIA2_PA = $dd00          ; VIC bank in bits 0-1 (inverted)
 ;                and skyline chars (64-), full block (255)
 ;   $d000-$d7ff  lower charset: the area's ground chars, a blank
 ;                at 32 for the last row
-;   $d800-       sprites (blocks 96-): hero, Zsuk, driver
+;   $d800-$e5ff  sprites (blocks 96-): hero, driver
 ; The screen switches from the upper to the lower charset at
 ; character row SPLIT_ROW (raster IRQ, gfx.asm).
 SCREEN    = $c000
@@ -55,15 +55,18 @@ SPLIT_ROW = 13
 FIRST_LINE = $33         ; raster line of character row 0 (y-scroll 3)
 
 ; ---- sprites (lower numbers are drawn in front) ----
+; A character is three sprites: a hires skin layer over the upper
+; multicolor sprite (rows 0-20), and the lower one (rows 21-31).
 SP_HERO_SKIN = 0
-SP_HERO_BODY = 1
-SP_DRIVER_SKIN = 2
-SP_DRIVER_BODY = 3
-SP_ZSUK    = 4           ; 4-7, 2x2
-ZSUK_X     = 104         ; screen pixels
-ZSUK_Y     = 134
-DRIVER_X   = 180
-DRIVER_Y   = 155
+SP_HERO_UPPER = 1
+SP_HERO_LOWER = 2
+SP_DRIVER_SKIN = 3
+SP_DRIVER_UPPER = 4
+SP_DRIVER_LOWER = 5
+SPR_MC_MASK = (1 << SP_HERO_UPPER) | (1 << SP_HERO_LOWER) | (1 << SP_DRIVER_UPPER) | (1 << SP_DRIVER_LOWER)
+UPPER_H    = 21          ; rows of the upper sprite
+DRIVER_X   = 196         ; screen pixels
+DRIVER_Y   = 144
 
 CPU_NORMAL = $36         ; BASIC out, KERNAL + I/O in
 CPU_CHARROM = $33        ; the char ROM at $d000 for the CPU
@@ -75,13 +78,15 @@ ROWS       = 11          ; metatile rows
 PLAY_ROW0  = 2           ; screen row of metatile row 0
 PLAY_TOP   = PLAY_ROW0 * 8            ; first pixel row (16)
 PLAY_BOTTOM = PLAY_TOP + ROWS * 16    ; first row below (192)
-HERO_H     = 21          ; sprite height
+HERO_H     = 32          ; the characters' height (two sprites)
 EDGE_RIGHT = 296         ; x where the right neighbour starts
 SPR_X0     = 24          ; screen x 0 in sprite coordinates
 SPR_Y0     = 50          ; screen y 0 in sprite coordinates
 PROBE_L    = 8           ; the hero's body inside the sprite
-PROBE_R    = 13
-PROBE_C    = 11
+PROBE_R    = 17
+PROBE_C    = 12
+PROBE_MID  = 16          ; a row in the middle of the body
+PROBE_DOOR = HERO_H - 12 ; a row where a door tile is
 JUMP_SPEED = 6           ; initial upward speed (pixels/frame)
 MAX_FALL   = 4
 

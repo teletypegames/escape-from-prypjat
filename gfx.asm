@@ -323,62 +323,30 @@ gfx_draw:
 +       dec t1
         rts
 
-; ---- the actors of 'room': the Zsuk and its driver ----
+; ---- the actors of 'room': the driver beside the Zsuk ----
 !zone actors_place
 actors_place:
         ldx room
         lda screen_actors,x
-        sta t0
-        lda #(1 << SP_HERO_SKIN) | (1 << SP_HERO_BODY)
-        sta t1
-        lda t0
-        and #A_ZSUK
-        beq .driver
-        lda t1
-        ora #$f0
-        sta t1
-        ldx #3
--       txa
-        clc
-        adc #SPR_BASE + SB_ZSUK
-        sta SPRPTR + SP_ZSUK,x
-        lda #ZSUK_OWN
-        sta SPRCOL + SP_ZSUK,x
-        dex
-        bpl -
-        lda #ZSUK_X + SPR_X0
-        sta SPRX0 + SP_ZSUK * 2
-        sta SPRX0 + (SP_ZSUK + 2) * 2
-        lda #ZSUK_X + SPR_X0 + 24
-        sta SPRX0 + (SP_ZSUK + 1) * 2
-        sta SPRX0 + (SP_ZSUK + 3) * 2
-        lda #ZSUK_Y + SPR_Y0
-        sta SPRX0 + SP_ZSUK * 2 + 1
-        sta SPRX0 + (SP_ZSUK + 1) * 2 + 1
-        lda #ZSUK_Y + SPR_Y0 + 21
-        sta SPRX0 + (SP_ZSUK + 2) * 2 + 1
-        sta SPRX0 + (SP_ZSUK + 3) * 2 + 1
-.driver:
-        lda t0
         and #A_DRIVER
-        beq .done
-        lda t1
-        ora #(1 << SP_DRIVER_SKIN) | (1 << SP_DRIVER_BODY)
-        sta t1
-        lda #SPR_BASE + SB_DRIVER_SKIN
+        beq .alone
+        lda #SPR_BASE + SB_DRIVER_SKIN + 1
         sta SPRPTR + SP_DRIVER_SKIN
-        lda #SPR_BASE + SB_DRIVER_BODY
-        sta SPRPTR + SP_DRIVER_BODY
-        lda #SKIN
-        sta SPRCOL + SP_DRIVER_SKIN
-        lda #DRIVER_OWN
-        sta SPRCOL + SP_DRIVER_BODY
+        lda #SPR_BASE + SB_DRIVER_UPPER + 1
+        sta SPRPTR + SP_DRIVER_UPPER
+        lda #SPR_BASE + SB_DRIVER_LOWER + 1
+        sta SPRPTR + SP_DRIVER_LOWER
         lda #DRIVER_X + SPR_X0
         sta SPRX0 + SP_DRIVER_SKIN * 2
-        sta SPRX0 + SP_DRIVER_BODY * 2
+        sta SPRX0 + SP_DRIVER_UPPER * 2
+        sta SPRX0 + SP_DRIVER_LOWER * 2
         lda #DRIVER_Y + SPR_Y0
         sta SPRX0 + SP_DRIVER_SKIN * 2 + 1
-        sta SPRX0 + SP_DRIVER_BODY * 2 + 1
-.done:  lda t1
-        sta SPR_EN
+        sta SPRX0 + SP_DRIVER_UPPER * 2 + 1
+        lda #DRIVER_Y + SPR_Y0 + UPPER_H
+        sta SPRX0 + SP_DRIVER_LOWER * 2 + 1
+        lda #%00111111
+        bne .set
+.alone: lda #%00000111
+.set:   sta SPR_EN
         rts

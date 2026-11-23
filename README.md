@@ -48,10 +48,12 @@ The release is the `.d64` (`.woodpecker.yaml`: `media: d64`, WarpEngine 5.8+).
 | `hud.asm` | title, place name, dosimeter bar |
 | `script.asm` | recorded joystick for the test scripts (`-DSCRIPT=n`) |
 | `data/tiles.txt` | the collision metatiles and their flags |
+| `data/sprites.txt` | the hero and the driver, frame by frame |
 | `data/screens.txt` | the screens: 20x11 collision tiles, links, doors, props, actors |
 | `tools/mkdata.py` | collision layer -> `gen_screens.asm` |
 | `tools/paint.py` | paints every screen (area themes, tile art, props), fits it to the VIC-II, reduces each area to two charsets -> `gen_gfx.asm`, previews `shots/paint_*.png`; also the sprites |
 | `tools/c64img.py` | the multicolor screen model: per-row colours, one own colour a cell |
+| `tools/sprites.py` | `data/sprites.txt` -> sprite bytes, and the preview sheet |
 | `tools/mockup.py` | the free-hand art mockups (`shots/mockup_*.png`) and shared drawing helpers |
 
 The generated `gen_*.asm` files are committed, because the CI builder image has
@@ -67,8 +69,12 @@ both multicolours of every character row, so the sky is a dithered gradient.
 Each cell adds one colour of its own (0-7). The painter draws each screen in
 layers and then merges the rarest, most similar characters until an area fits
 (190 upper, 250 lower); props marked important (signs, the town sign) are kept.
-Sprites: the hero is two (a multicolor body and a hires skin layer), the Zsuk
-four, the driver two.
+Characters are 24x32 pixels, three sprites each: an upper and a lower
+multicolor sprite (each with its own colour: jacket and jeans, leather
+jacket and trousers) and a hires skin layer over the upper one for the face
+and hands. They are ASCII art in `data/sprites.txt` (`tools/sprites.py`
+writes an enlarged sheet, `shots/sprites.png`). The Zsuk is painted into the
+background of U03.
 
 A screen is stored as its collision layer (four links, doors, RLE metatiles,
 about 60 bytes) and its char map (RLE, 600-800 bytes).

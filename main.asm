@@ -8,7 +8,7 @@
 ;   defs.asm         - registers, constants, zero page
 ;   room.asm         - screens: links, doors, collision, tile lookup
 ;   gfx.asm          - painted screens: area charsets, raster splits,
-;                      the Zsuk and the driver
+;                      the driver
 ;   hero.asm         - the hero: joystick, physics, ladders, doors
 ;   hud.asm          - the top two rows: title, place, dosimeter
 ;   gen_gfx.asm      - charsets, char maps, row colours, sprites
@@ -139,7 +139,7 @@ init_video:
         inx
         bne -
 
-        lda #%11111010           ; the bodies multicolor, the skins hires
+        lda #SPR_MC_MASK         ; the bodies multicolor, the skins hires
         sta SPRMCEN
         lda #SPR_MC1
         sta SPRMC1
@@ -147,8 +147,15 @@ init_video:
         sta SPRMC2
         lda #SKIN
         sta SPRCOL + SP_HERO_SKIN
-        lda #HERO_OWN
-        sta SPRCOL + SP_HERO_BODY
+        sta SPRCOL + SP_DRIVER_SKIN
+        lda #HERO_TOP
+        sta SPRCOL + SP_HERO_UPPER
+        lda #HERO_BOTTOM
+        sta SPRCOL + SP_HERO_LOWER
+        lda #DRIVER_TOP
+        sta SPRCOL + SP_DRIVER_UPPER
+        lda #DRIVER_BOTTOM
+        sta SPRCOL + SP_DRIVER_LOWER
         rts
 
 ; ---- copy X pages from (ptr) to (ptr2) ----

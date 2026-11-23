@@ -9,9 +9,9 @@
 prop wheel 132
 prop stele 86
 prop sign 15
-prop fence 30 80
-prop lamp 70
-actor zsuk
+prop fence 100 150
+prop lamp 30
+prop zsuk 52
 actor driver
 ....................
 ....................

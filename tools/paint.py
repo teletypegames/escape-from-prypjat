@@ -21,9 +21,9 @@ from PIL import ImageDraw
 
 import c64img as c64
 import mkdata
+import sprites
 from mockup import (BLACK, WHITE, RED, PURPLE, GREEN, BLUE, YELLOW, ORANGE, BROWN, PINK,
-                    DGREY, GREY, LGREY, gradient, hud_text, zsuk, split_sprite,
-                    DRIVER_MC, DRIVER_SKIN)
+                    DGREY, GREY, LGREY, gradient, hud_text)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPLIT_ROW = 13
@@ -207,6 +207,51 @@ def street_slab(d, x, y, rnd):
         d.line((x + rnd.randint(1, 6), y + 5, x + rnd.randint(1, 6), y + 8), DGREY)
 
 
+def paint_zsuk(d, x, rnd):
+    """The Zsuk van, side view, front to the left: 42x40 multicolor pixels,
+    standing on the road at y 176."""
+    top, ground = 138, 175
+    body = [(x + 4, top + 4), (x + 8, top), (x + 41, top), (x + 41, ground - 6), (x, ground - 6), (x, top + 14), (x + 2, top + 8)]
+    d.polygon(body, GREEN)
+    d.rectangle((x + 10, top - 3, x + 39, top - 1), BLACK)                 # roof rack
+    for rx in range(x + 11, x + 40, 5):
+        d.line((rx, top - 3, rx, top), BLACK)
+    d.rectangle((x + 12, top - 6, x + 26, top - 4), BROWN)                 # a tied-down suitcase
+    d.line((x + 41, top, x + 41, ground - 6), BLACK)
+    d.line((x + 8, top, x + 40, top), GREY)                                # roof highlight
+    d.polygon(((x + 3, top + 6), (x + 7, top + 2), (x + 12, top + 2), (x + 12, top + 12), (x + 2, top + 12)), BLACK)
+    d.polygon(((x + 4, top + 6), (x + 7, top + 3), (x + 11, top + 3), (x + 11, top + 11), (x + 3, top + 11)), GREY)
+    d.line((x + 5, top + 9, x + 9, top + 4), DGREY)                         # reflections
+    d.line((x + 7, top + 10, x + 10, top + 6), DGREY)
+    d.rectangle((x + 14, top + 2, x + 21, top + 11), BLACK)                # door window
+    d.rectangle((x + 15, top + 3, x + 20, top + 10), GREY)
+    d.line((x + 16, top + 9, x + 19, top + 4), DGREY)
+    for wx in (x + 25, x + 33):                                            # rear side windows
+        d.rectangle((wx, top + 2, wx + 6, top + 9), BLACK)
+        d.rectangle((wx + 1, top + 3, wx + 5, top + 8), DGREY)
+    d.line((x + 23, top + 1, x + 23, ground - 8), BLACK)                   # door seams
+    d.line((x + 13, top + 1, x + 13, ground - 8), BLACK)
+    d.rectangle((x + 20, top + 15, x + 22, top + 15), GREY)                # handle
+    d.rectangle((x + 1, top + 16, x + 41, top + 17), GREY)                 # chrome strip
+    d.rectangle((x + 1, top + 18, x + 41, top + 18), BLACK)
+    d.rectangle((x, top + 20, x + 2, top + 22), YELLOW)                    # headlight
+    d.rectangle((x - 1, ground - 7, x + 42, ground - 6), GREY)             # bumpers
+    for _ in range(14):                                                    # rust and dirt
+        rx, ry = rnd.randint(x + 2, x + 40), rnd.randint(top + 20, ground - 8)
+        d.point((rx, ry), RED if rnd.random() < 0.5 else BLACK)
+    for cx in (x + 9, x + 33):                                             # wheels
+        for yy in range(ground - 12, ground + 1):
+            for xx in range(cx - 7, cx + 8):
+                dist = math.hypot((xx - cx) * 2, (yy - (ground - 6)) * 1.0)
+                if dist < 13 and yy >= ground - 12:
+                    d.point((xx, yy), BLACK)
+                if dist < 7:
+                    d.point((xx, yy), GREY)
+                if dist < 3:
+                    d.point((xx, yy), DGREY)
+        d.arc((cx - 8, ground - 18, cx + 8, ground - 2), 180, 360, BLACK)
+
+
 def street_props(d, scr, rnd):
     for prop in scr["props"]:
         name, x = prop[0], int(prop[1])
@@ -248,6 +293,9 @@ def street_props(d, scr, rnd):
             d.rectangle((x, 120, x + 1, 175), DGREY)
             d.line((x + 1, 120, x + 8, 116), DGREY)
             d.rectangle((x + 7, 116, x + 11, 117), GREY)
+        elif name == "zsuk":
+            paint_zsuk(d, x, rnd)
+            IMPORTANT.append((x, 136, x + 42, 176))
         elif name == "swing":
             for px in (x, x + 16):
                 d.line((px, 176, px + 6, 150), RED)
@@ -462,109 +510,26 @@ THEMES = {"street": (paint_street, STREET_ROWS), "panel": (paint_panel, PANEL_RO
 
 
 # ---------------------------------------------------------------- sprites
-HERO_FRAMES = {
-    "stand": ([
-        "....kkk.....", "...kkkkk....", "...k...k....", "....k.......", ".....kk.....",
-        "...bbbbbb...", "..bbbwwbbb..", "..bwbbbbwb..", "..bwbbbbwb..", "..bwbbbbwb..",
-        "..k.bbbb.k..", "....bbbb....", "....kkkk....", "....bb.bb...", "....bw.wb...",
-        "....bw.wb...", "....bw.wb...", "....bw.wb...", "....bb.bb...", "...kkk.kkk..",
-        "...kkk.kkk..",
-    ], [(2, 8, 13), (3, 9, 13), (4, 10, 12), (10, 4, 5), (10, 18, 19)]),
-    "walk1": ([
-        "....kkk.....", "...kkkkk....", "...k...k....", "....k.......", ".....kk.....",
-        "...bbbbbb...", "..bbbwwbbb..", "..bwbbbbwb..", ".bw.bbbb.wb.", ".b..bbbb..b.",
-        ".k..bbbb..k.", "....bbbb....", "....kkkk....", "...bb..bb...", "...bw..wb...",
-        "..bw....wb..", "..bw....wb..", ".bw......wb.", ".bb......bb.", "kkk......kkk",
-        "kkk......kkk",
-    ], [(2, 8, 13), (3, 9, 13), (4, 10, 12), (10, 2, 3), (10, 20, 21)]),
-    "walk2": ([
-        "....kkk.....", "...kkkkk....", "...k...k....", "....k.......", ".....kk.....",
-        "...bbbbbb...", "...bbwwbb...", "...bbbbwb...", "...bbbbwb...", "...wbbbbb...",
-        "....kbbbk...", "....bbbb....", "....kkkk....", "....bbbb....", ".....bwb....",
-        ".....bwb....", ".....bw.b...", "....bw..wb..", "....bb..bb..", "...kkk..kkk.",
-        "...kkk..kkk.",
-    ], [(2, 8, 13), (3, 9, 13), (4, 10, 12)]),
-    "jump": ([
-        "....kkk..k..", "...kkkkkbb..", "...k...kbw..", "....k..bw...", ".....kkbb...",
-        "...bbbbbb...", "..bbbwwbb...", ".bwbbbbbb...", "bw..bbbb....", "k...bbbb....",
-        "....bbbb....", "....bbbb....", "....kkkk....", "...bbb.bb...", "..bw..bbw...",
-        "..bw...bw...", "..bb...bb...", ".kkk...kkk..", ".kkk....kk..", "............",
-        "............",
-    ], [(2, 8, 13), (3, 9, 13), (4, 10, 12), (0, 18, 19)]),
-    "climb1": ([
-        "..kk.kkk....", "..bbkkkkk...", "..bwk...k...", "..bw.k......", "..bb..kk....",
-        "...bbbbbb...", "...bbwwbbb..", "...bbbbbwb..", "....bbbbwb..", "....bbbbwb..",
-        "....bbbb.k..", "....bbbb....", "....kkkk....", "....bb.bb...", "....bw.wb...",
-        "....bw..wb..", "...bw...wb..", "...bb...bb..", "..kkk...kkk.", "..kkk.......",
-        "............",
-    ], [(0, 4, 5), (2, 10, 15), (3, 11, 15), (4, 12, 14), (10, 18, 19)]),
-    "climb2": ([
-        "....kkk.kk..", "...kkkkkbb..", "...k...kwb..", "....k...wb..", ".....kk.bb..",
-        "...bbbbbb...", "..bbbwwbb...", "..bwbbbbb...", "..bwbbbb....", "..bwbbbb....",
-        "..k.bbbb....", "....bbbb....", "....kkkk....", "...bb.bb....", "...bw.wb....",
-        "...bw..wb...", "...bw...wb..", "...bb...bb..", "..kkk...kkk.", "........kkk.",
-        "............",
-    ], [(0, 18, 19), (2, 8, 13), (3, 9, 13), (4, 10, 12), (10, 4, 5)]),
-}
 HERO_ORDER = ["stand", "walk1", "walk2", "jump", "climb1", "climb2"]
-HERO_OWN = BLUE
-SPR_MC1, SPR_MC2 = BLACK, LGREY
-LEGEND = {"k": 1, "b": 2, "w": 3}
-
-
-def mc_bytes(rows):
-    out = []
-    for row in rows:
-        value = 0
-        for ch in row.ljust(12, ".")[:12]:
-            value = (value << 2) | LEGEND.get(ch, 0)
-        out += [(value >> 16) & 255, (value >> 8) & 255, value & 255]
-    return out + [0]
-
-
-def hires_bytes(rows):
-    out = []
-    for row in rows:
-        value = 0
-        for on in row:
-            value = (value << 1) | (1 if on else 0)
-        out += [(value >> 16) & 255, (value >> 8) & 255, value & 255]
-    return out + [0]
-
-
-def skin_rows(spans):
-    rows = [[False] * 24 for _ in range(21)]
-    for y, x0, x1 in spans:
-        for x in range(x0, x1 + 1):
-            rows[y][x] = True
-    return rows
-
-
-def grid_to_mc(grid, own):
-    inv = {SPR_MC1: "k", own: "b", SPR_MC2: "w"}
-    return ["".join(inv.get(c, ".") if c is not None else "." for c in row) for row in grid]
 
 
 def sprite_blocks():
-    """Returns (block bytes in order, symbol -> first block offset)."""
+    """Returns (block bytes in order, symbol -> first block offset): the
+    hero's upper, lower and skin sprites (6 frames right, then 6 left),
+    then the driver's."""
+    frames = sprites.parse()
     blocks, labels = [], {}
-    labels["HERO_BODY"] = len(blocks)
-    for flip in (False, True):
-        for name in HERO_ORDER:
-            rows = HERO_FRAMES[name][0]
-            blocks.append(mc_bytes([r[::-1] for r in rows] if flip else rows))
-    labels["HERO_SKIN"] = len(blocks)
-    for flip in (False, True):
-        for name in HERO_ORDER:
-            rows = skin_rows(HERO_FRAMES[name][1])
-            blocks.append(hires_bytes([r[::-1] for r in rows] if flip else rows))
-    labels["ZSUK"] = len(blocks)
-    for part in split_sprite(zsuk(), 2, 2):
-        blocks.append(mc_bytes(grid_to_mc(part, GREEN)))
-    labels["DRIVER_BODY"] = len(blocks)
-    blocks.append(mc_bytes(grid_to_mc(DRIVER_MC, BROWN)))
-    labels["DRIVER_SKIN"] = len(blocks)
-    blocks.append(hires_bytes([[c is not None for c in row] for row in DRIVER_SKIN]))
+    for who, names in (("HERO", HERO_ORDER), ("DRIVER", ["stand"])):
+        parts = {"UPPER": [], "LOWER": [], "SKIN": []}
+        for flip in (False, True):
+            for name in names:
+                upper, lower, skin = sprites.blocks(frames[(who.lower(), name)], flip)
+                parts["UPPER"].append(upper)
+                parts["LOWER"].append(lower)
+                parts["SKIN"].append(skin)
+        for part, data in parts.items():
+            labels[f"{who}_{part}"] = len(blocks)
+            blocks += data
     return blocks, labels
 
 
@@ -669,8 +634,10 @@ def main():
                                                          for x0, y0, x1, y1 in IMPORTANT)}
 
     out = ["; generated by tools/paint.py from data/screens.txt", ""]
-    out += [f"CHAR0 = {CHAR0}", f"SPR_MC1 = {SPR_MC1}", f"SPR_MC2 = {SPR_MC2}", f"HERO_OWN = {HERO_OWN}",
-            f"ZSUK_OWN = {GREEN}", f"DRIVER_OWN = {BROWN}", f"SKIN = {PINK}"]
+    out += [f"CHAR0 = {CHAR0}", f"SPR_MC1 = {sprites.SPR_MC1}", f"SPR_MC2 = {sprites.SPR_MC2}",
+            f"SKIN = {sprites.SKIN}"]
+    for who, (top, bottom) in sprites.COLOURS.items():
+        out += [f"{who.upper()}_TOP = {top}", f"{who.upper()}_BOTTOM = {bottom}"]
     report = []
     for a, area in enumerate(mkdata.AREA_ORDER):
         members = [s for s in screens if s["area"] == area]
@@ -705,19 +672,17 @@ def main():
             out += [f"gfx_{s['id']}:"] + mkdata.asm_bytes(packed)
             report.append(f"screen {s['id']:4s} {area:7s} {len(packed):5d} bytes of char map")
             preview = render({k: kept_of[h][i] for k, (h, i) in maps.items()}, rows)
-            sprites = [(60, 155, *hero_preview())]
-            if "zsuk" in s["actors"]:
-                for i, part in enumerate(split_sprite(zsuk(), 2, 2)):
-                    sprites.append((104 + (i % 2) * 24, 134 + (i // 2) * 21, part, True))
+            frames = sprites.parse()
+            shown = [(56, 144, sprites.render(frames[("hero", "stand")], "hero"), False)]
             if "driver" in s["actors"]:
-                sprites += [(180, 155, DRIVER_MC, True), (180, 155, DRIVER_SKIN, False)]
+                shown.append((196, 144, sprites.render(frames[("driver", "stand")], "driver", flip=True), False))
             name = s["name"]
 
             def hud(sp, name=name):
                 hud_text(" escape from prypjat", WHITE)(sp, 0, 0)
                 hud_text(name.lower(), LGREY)(sp, 0, 27)
                 hud_text(" doz:", GREEN)(sp, 1, 0)
-            c64.preview(preview, sprites, BLACK, os.path.join(ROOT, "shots", f"paint_{s['id']}.png"), hud)
+            c64.preview(preview, shown, BLACK, os.path.join(ROOT, "shots", f"paint_{s['id']}.png"), hud)
     for half in HALVES:
         for kind in ("charset", "colour"):
             out += [f"area_{half}_{kind}_lo:", "    !byte " + ", ".join(f"<area_{a}_{half}_{kind}" for a in mkdata.AREA_ORDER)]
@@ -737,12 +702,6 @@ def main():
         handle.write("\n".join(out) + "\n")
     if not quiet:
         print("\n".join(report))
-
-
-def hero_preview():
-    rows = HERO_FRAMES["stand"][0]
-    inv = {"k": SPR_MC1, "b": HERO_OWN, "w": SPR_MC2}
-    return [[inv.get(ch) for ch in row] for row in rows], True
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ gen_screens.asm: $(DATA) tools/mkdata.py
 
 # The painter needs Pillow and numpy (tools/requirements.txt), so it runs on
 # a desktop only; the CI keeps the committed gen_gfx.asm.
-gen_gfx.asm: $(DATA) tools/paint.py tools/c64img.py tools/mockup.py
+gen_gfx.asm: $(DATA) tools/paint.py tools/c64img.py tools/mockup.py tools/sprites.py
 	@if python3 -c "import PIL, numpy" >/dev/null 2>&1; then python3 tools/paint.py; \
 	else echo "Pillow/numpy missing: keeping the committed gen_gfx.asm"; touch $@; fi
 
