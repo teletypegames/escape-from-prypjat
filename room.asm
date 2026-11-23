@@ -1,5 +1,5 @@
 ; -----------------------------------------------------------
-; room.asm - the screens: header, RLE decode, drawing, lookup
+; room.asm - the screens: header, collision map, tile lookup
 ;
 ; A screen (gen_screens.asm): four links (left, right, up,
 ; down; $ff = none), the door count, three bytes a door (col,
@@ -41,7 +41,9 @@ room_enter:
         bcc +
         inc ptr+1
 +       jsr room_decode
-        jsr room_draw
+        jsr area_load
+        jsr gfx_draw
+        jsr actors_place
         jmp hud_place
 
 ; ---- RLE (ptr) -> room_map ----
@@ -73,61 +75,6 @@ room_decode:
         inx
 .check: cpx #COLS * ROWS
         bcc .next
-        rts
-
-; ---- draw room_map: four chars and their color a tile ----
-!zone room_draw
-room_draw:
-        lda #0
-        sta t1                   ; metatile row
-.row:   ldx t1
-        lda play_row_lo,x
-        sta ptr
-        sta ptr2
-        lda play_row_hi,x
-        sta ptr+1
-        clc
-        adc #>(COLRAM - SCREEN)
-        sta ptr2+1
-        lda row20,x
-        sta t2                   ; map index
-        ldy #0
-.cell:  ldx t2
-        lda room_map,x
-        tax
-        lda tile_tl,x
-        sta (ptr),y
-        lda tile_colour,x
-        sta (ptr2),y
-        iny
-        lda tile_tr,x
-        sta (ptr),y
-        lda tile_colour,x
-        sta (ptr2),y
-        tya
-        clc
-        adc #39
-        tay
-        lda tile_bl,x
-        sta (ptr),y
-        lda tile_colour,x
-        sta (ptr2),y
-        iny
-        lda tile_br,x
-        sta (ptr),y
-        lda tile_colour,x
-        sta (ptr2),y
-        tya
-        sec
-        sbc #39
-        tay
-        inc t2
-        cpy #40
-        bne .cell
-        inc t1
-        lda t1
-        cmp #ROWS
-        bne .row
         rts
 
 ; ---- flags of the tile under (px, py); A = flags, t0 = tile ----

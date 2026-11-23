@@ -3,7 +3,7 @@
 # -----------------------------------------
 # make            the PRG and the disk image
 # make run        start the disk in VICE (x64sc)
-# make data       regenerate gen_*.asm from data/ (python3)
+# make data       regenerate gen_*.asm from data/ (python3, Pillow, numpy)
 # make shots      screenshots of every test script (VICE)
 
 PROJECT  = escape-from-prypjat
@@ -27,9 +27,15 @@ build: $(DISK)
 $(TARGET): $(SRCS)
 	$(ASM) -f cbm -o $@ $(SRC)
 
-gen_gfx.asm gen_screens.asm: $(DATA) tools/mkdata.py
-	@if command -v python3 >/dev/null 2>&1; then python3 -I tools/mkdata.py; \
-	else echo "python3 missing: keeping the committed gen_*.asm"; touch gen_gfx.asm gen_screens.asm; fi
+gen_screens.asm: $(DATA) tools/mkdata.py
+	@if command -v python3 >/dev/null 2>&1; then python3 tools/mkdata.py; \
+	else echo "python3 missing: keeping the committed gen_screens.asm"; touch $@; fi
+
+# The painter needs Pillow and numpy (tools/requirements.txt), so it runs on
+# a desktop only; the CI keeps the committed gen_gfx.asm.
+gen_gfx.asm: $(DATA) tools/paint.py tools/c64img.py tools/mockup.py
+	@if python3 -c "import PIL, numpy" >/dev/null 2>&1; then python3 tools/paint.py; \
+	else echo "Pillow/numpy missing: keeping the committed gen_gfx.asm"; touch $@; fi
 
 data: gen_gfx.asm gen_screens.asm
 

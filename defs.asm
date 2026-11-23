@@ -9,12 +9,22 @@ SPRX0   = $d000          ; sprite 0 x
 SPRY0   = $d001          ; sprite 0 y
 SPRMSB  = $d010          ; 9th x bit of each sprite
 RASTER  = $d012          ; current raster line
+SCRCTL  = $d011          ; control 1: raster bit 8, y-scroll
 SPR_EN  = $d015          ; sprite enable bits
+SCRCTL2 = $d016          ; control 2: multicolor mode, x-scroll
 VMCSB   = $d018          ; screen + charset base inside the VIC bank
+IRQFLAG = $d019          ; VIC interrupt flags (write 1 to ack)
+IRQMASK = $d01a          ; VIC interrupt enable
 SPRMCEN = $d01c          ; sprite multicolor enable
 BORDER  = $d020          ; border color
 BG      = $d021          ; background color
+BGMC1   = $d022          ; char multicolor 1
+BGMC2   = $d023          ; char multicolor 2
+SPRMC1  = $d025          ; sprite multicolor 1
+SPRMC2  = $d026          ; sprite multicolor 2
 SPRCOL  = $d027          ; sprite colors, 8 registers
+CIA1_ICR = $dc0d         ; CIA1 interrupt control
+IRQVEC  = $0314          ; KERNAL IRQ vector (KERNAL in)
 COLRAM  = $d800          ; color RAM
 CIA1_PA = $dc00          ; joystick 2 (active low)
 CIA2_PA = $dd00          ; VIC bank in bits 0-1 (inverted)
@@ -25,16 +35,35 @@ CIA2_PA = $dd00          ; VIC bank in bits 0-1 (inverted)
 ; the I/O area and the KERNAL, so the sprites live there.
 ;   $0801-$bfff  the program and its data
 ;   $c000-$c3ff  screen
-;   $c800-$cfff  charset: ROM font (0-63), full block (127),
-;                the tile chars from 64 up
-;   $d800-       hero sprites (blocks 96-)
+;   $c800-$cfff  upper charset: ROM font (0-63), the area's sky
+;                and skyline chars (64-), full block (255)
+;   $d000-$d7ff  lower charset: the area's ground chars, a blank
+;                at 32 for the last row
+;   $d800-       sprites (blocks 96-): hero, Zsuk, driver
+; The screen switches from the upper to the lower charset at
+; character row SPLIT_ROW (raster IRQ, gfx.asm).
 SCREEN    = $c000
 CHARSET   = $c800
+CHARSET2  = $d000
 SPRPTR    = SCREEN + $3f8
 SPRITES   = $d800
-HERO_BLOCK = (SPRITES - $c000) / 64
-CHAR_BLOCK = 127         ; the full block of the HUD bar
-VMCSB_VAL = %00000010    ; screen at +$0000, charset at +$0800
+SPR_BASE  = (SPRITES - $c000) / 64
+CHAR_BLOCK = 255         ; the full block of the HUD bar
+VMCSB_TOP = %00000010    ; screen at +$0000, charset at +$0800
+VMCSB_BOTTOM = %00000100 ; screen at +$0000, charset at +$1000
+SPLIT_ROW = 13
+FIRST_LINE = $33         ; raster line of character row 0 (y-scroll 3)
+
+; ---- sprites (lower numbers are drawn in front) ----
+SP_HERO_SKIN = 0
+SP_HERO_BODY = 1
+SP_DRIVER_SKIN = 2
+SP_DRIVER_BODY = 3
+SP_ZSUK    = 4           ; 4-7, 2x2
+ZSUK_X     = 104         ; screen pixels
+ZSUK_Y     = 134
+DRIVER_X   = 180
+DRIVER_Y   = 155
 
 CPU_NORMAL = $36         ; BASIC out, KERNAL + I/O in
 CPU_CHARROM = $33        ; the char ROM at $d000 for the CPU
@@ -118,6 +147,15 @@ room_up   = $2a
 room_down = $2b
 door_count = $2c
 doors     = $2d          ; col, target, target col; up to 4 doors
+area      = $39          ; the loaded area ($ff: none)
 script_lo = $3a
 script_hi = $3b
 script_left = $3c
+irq_index = $3e          ; next entry of the raster schedule
+frame_flag = $3f         ; set by the bottom IRQ once a frame
+; the raster schedule of the area: lines, then the registers
+irq_lines = $0340        ; 26 bytes
+irq_bg    = $035a
+irq_mc1   = $0374
+irq_mc2   = $038e
+irq_mem   = $03a8

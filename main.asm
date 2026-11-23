@@ -6,11 +6,14 @@
 ;
 ; Files:
 ;   defs.asm         - registers, constants, zero page
-;   room.asm         - screens: decode, draw, tile lookup
+;   room.asm         - screens: links, doors, collision, tile lookup
+;   gfx.asm          - painted screens: area charsets, raster splits,
+;                      the Zsuk and the driver
 ;   hero.asm         - the hero: joystick, physics, ladders, doors
 ;   hud.asm          - the top two rows: title, place, dosimeter
-;   gen_gfx.asm      - tiles + sprites (tools/mkdata.py)
-;   gen_screens.asm  - the screens (tools/mkdata.py)
+;   gen_gfx.asm      - charsets, char maps, row colours, sprites
+;                      (tools/paint.py)
+;   gen_screens.asm  - collision, links, doors (tools/mkdata.py)
 ;
 ; Build: make (assembles the PRG, writes the D64)
 ; Test switches (acme -D):
@@ -40,6 +43,9 @@ start:
         sta CPUPORT
         jsr init_video
         jsr hud_draw
+        lda #$ff
+        sta area
+        jsr irq_init
         lda #START
         sta room
         jsr room_enter
@@ -50,16 +56,14 @@ start:
 
 !zone main_loop
 main_loop:
--       lda RASTER
-        cmp #251
-        bne -
+-       lda frame_flag
+        beq -
+        lda #0
+        sta frame_flag
         jsr read_joystick
         jsr hero_update
         jsr hero_place
         inc tick
--       lda RASTER
-        cmp #251
-        beq -
         jmp main_loop
 
 ; ---- joystick 2, active high, with the newly pressed bits ----
@@ -99,41 +103,27 @@ init_video:
         bne -
         lda #CPU_ALLRAM
         sta CPUPORT
-        lda #<hero_sprites
+        lda #<sprite_data
         sta ptr
-        lda #>hero_sprites
+        lda #>sprite_data
         sta ptr+1
         lda #<SPRITES
         sta ptr2
         lda #>SPRITES
         sta ptr2+1
-        ldx #(HERO_FRAMES * 2 * 64 + 255) / 256
+        ldx #(SPRITE_BLOCKS * 64 + 255) / 256
         jsr copy_pages
         lda #CPU_NORMAL
         sta CPUPORT
         cli
 
-        lda #<tile_charset
-        sta ptr
-        lda #>tile_charset
-        sta ptr+1
-        lda #<(CHARSET + 64 * 8)
-        sta ptr2
-        lda #>(CHARSET + 64 * 8)
-        sta ptr2+1
-        ldx #(TILE_CHARS * 8 + 255) / 256
-        jsr copy_pages
-        ldx #7
-        lda #$ff
--       sta CHARSET + CHAR_BLOCK * 8,x
-        dex
-        bpl -
-
         lda CIA2_PA
         and #%11111100
         sta CIA2_PA
-        lda #VMCSB_VAL
+        lda #VMCSB_TOP
         sta VMCSB
+        lda #%00011000           ; multicolor chars, 40 columns
+        sta SCRCTL2
 
         ldx #0
 -       lda #32
@@ -149,12 +139,16 @@ init_video:
         inx
         bne -
 
-        lda #1
-        sta SPR_EN
-        lda #0
+        lda #%11111010           ; the bodies multicolor, the skins hires
         sta SPRMCEN
-        lda #C_HERO
-        sta SPRCOL
+        lda #SPR_MC1
+        sta SPRMC1
+        lda #SPR_MC2
+        sta SPRMC2
+        lda #SKIN
+        sta SPRCOL + SP_HERO_SKIN
+        lda #HERO_OWN
+        sta SPRCOL + SP_HERO_BODY
         rts
 
 ; ---- copy X pages from (ptr) to (ptr2) ----
@@ -175,6 +169,7 @@ copy_pages:
 !source "script.asm"
 }
 !source "room.asm"
+!source "gfx.asm"
 !source "hero.asm"
 !source "hud.asm"
 !source "gen_gfx.asm"
@@ -182,11 +177,13 @@ copy_pages:
 
 room_map:
         !fill COLS * ROWS, 0
+rows_buf:
+        !fill 25 * 3, 0
+screen_row_lo:
+        !for r, 0, 24 { !byte <(SCREEN + r * 40) }
+screen_row_hi:
+        !for r, 0, 24 { !byte >(SCREEN + r * 40) }
 row20:
         !for r, 0, ROWS - 1 { !byte r * COLS }
-play_row_lo:
-        !for r, 0, ROWS - 1 { !byte <(SCREEN + (PLAY_ROW0 + r * 2) * 40) }
-play_row_hi:
-        !for r, 0, ROWS - 1 { !byte >(SCREEN + (PLAY_ROW0 + r * 2) * 40) }
 program_end:
 !if program_end > SCREEN { !error "the program runs into the screen" }

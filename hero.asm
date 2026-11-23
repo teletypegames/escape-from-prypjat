@@ -480,20 +480,27 @@ hero_place:
         lda hero_xl
         clc
         adc #SPR_X0
-        sta SPRX0
+        sta SPRX0 + SP_HERO_SKIN * 2
+        sta SPRX0 + SP_HERO_BODY * 2
         lda hero_xh
         adc #0
         and #1
-        sta SPRMSB
+        beq +
+        lda #(1 << SP_HERO_SKIN) | (1 << SP_HERO_BODY)
++       sta SPRMSB
         lda hero_y
         clc
         adc #SPR_Y0
-        sta SPRY0
+        sta SPRY0 + SP_HERO_SKIN * 2
+        sta SPRY0 + SP_HERO_BODY * 2
         lda hero_dir
         beq +
         lda #HERO_FRAMES
 +       clc
         adc hero_frame
-        adc #HERO_BLOCK
-        sta SPRPTR
+        adc #SPR_BASE + SB_HERO_SKIN
+        sta SPRPTR + SP_HERO_SKIN
+        sec
+        sbc #SB_HERO_SKIN - SB_HERO_BODY
+        sta SPRPTR + SP_HERO_BODY
         rts
