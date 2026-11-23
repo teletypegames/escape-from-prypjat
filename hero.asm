@@ -37,7 +37,10 @@ hero_update:
         lda hero_state
         cmp #ST_GROUND
         bne +
+        jsr stairs_follow
+        bcs .stairs
         jsr check_support
+.stairs:
         jmp hero_animate
 +       cmp #ST_AIR
         bne +
@@ -251,6 +254,103 @@ enter_door:
         sta hero_state
         rts
 
+; ---- the stair surface under (px, py): C = a stair, A = y ----
+; A '/' tile's surface runs from its bottom row (left) to its
+; top row (right), a '\' tile's the other way round.
+!zone stair_surface
+stair_surface:
+        jsr tile_at
+        and #F_STAIR_R | F_STAIR_L
+        beq .none
+        sta t0
+        lda py
+        sec
+        sbc #PLAY_TOP
+        and #$f0
+        clc
+        adc #PLAY_TOP
+        sta t1                   ; the tile's top row
+        lda px_l
+        and #$0f
+        ldx t0
+        cpx #F_STAIR_R
+        bne .left
+        eor #$0f
+.left:  clc
+        adc t1
+        sec
+        rts
+.none:  clc
+        rts
+
+; ---- on the ground: follow a stair under the feet ----
+; Looks one row above, at and below the feet; a surface at most
+; STAIR_SNAP away carries him. Near the top or the bottom edge a
+; stair goes on in the screen above or below. C = on a stair.
+!zone stairs_follow
+stairs_follow:
+        lda #PROBE_C
+        jsr probe_x
+        lda hero_y
+        clc
+        adc #HERO_H
+        sta t2                   ; feet
+        ldy #$ff
+.try:   tya
+        clc
+        adc t2
+        sta py
+        sty stair_try
+        jsr stair_surface
+        ldy stair_try
+        bcs .found
+.again: iny
+        cpy #2
+        bne .try
+        clc
+        rts
+.found: sta stair_y
+        sec
+        sbc t2
+        bcs +
+        eor #$ff
+        adc #1
++       cmp #STAIR_SNAP + 1
+        bcs .again
+        lda stair_y
+        cmp #STAIR_UP_Y
+        bcs .not_up
+        ldx room_up
+        cpx #$ff
+        beq .not_up
+        stx room
+        jsr room_enter
+        lda stair_y
+        clc
+        adc #OVERLAP_Y
+        sta stair_y
+        jmp .stand
+.not_up:
+        cmp #STAIR_DOWN_Y
+        bcc .stand
+        ldx room_down
+        cpx #$ff
+        beq .stand
+        stx room
+        jsr room_enter
+        lda stair_y
+        sec
+        sbc #OVERLAP_Y
+        sta stair_y
+.stand: lda stair_y
+        sec
+        sbc #HERO_H
+        sta hero_y
+        sec
+        rts
+stair_y:   !byte 0
+stair_try: !byte 0
+
 ; ---- on the ground: is there still something underfoot? ----
 !zone check_support
 check_support:
@@ -324,10 +424,29 @@ fall:
         beq .land
         stx room
         jsr room_enter
-        lda #0
+        lda hero_y
+        sec
+        sbc #OVERLAP_Y
         sta hero_y
         rts
-.land:  lda py
+.land:  lda #PROBE_C
+        jsr probe_x
+        jsr stair_surface
+        bcc .flat
+        cmp old_feet
+        bcc .flat
+        cmp py
+        beq +
+        bcs .flat
++       sec
+        sbc #HERO_H
+        sta hero_y
+        lda #ST_GROUND
+        sta hero_state
+        lda #0
+        sta hero_vy
+        rts
+.flat:  lda py
         sec
         sbc #PLAY_TOP
         and #$f0

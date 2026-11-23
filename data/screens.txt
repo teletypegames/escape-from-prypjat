@@ -1,6 +1,8 @@
 # The city, one block a screen: 20x11 metatiles (keys in tiles.txt).
 # @screen <id> "<name>" left= right= up= down= (a screen id, or -)
 # door <col> -> <screen> <col>   pressing up on the door at <col> leads there
+# Screens above each other overlap by one tile row: row 0 of the lower one is
+# row 10 of the upper one, so stairs run on across the edge.
 # The ids follow the city map on the wiki (U = street, P = panel house).
 
 @screen U03 "ZSUK" left=- right=U04 up=- down=-
@@ -54,28 +56,35 @@ prop sign 140
 %%%%%%%%%%%%%%%%%%%%
 
 @screen P1 "LEPCSOHAZ" left=- right=- up=P2 down=-
-###############H####
-#..............H...#
-#..o.......o...H...#
-#====H=============#
-#....H.............#
-#....H....o........#
-#....H.............#
-#=====.======H=====#
-#.A..........H.....#
-#.D..........H.....#
+prop mailboxes 22
+prop graffiti 100 132 coj ziw
+prop graffiti 30 60 xxx
+prop bulb 70
+#..../..KK.........#
+#.../...LL.........#
+#============\.....#
+#.............\....#
+#..............\.KK#
+#...............\LL#
+#........../=======#
+#........./........#
+#.A....../.........#
+#.D...../..........#
 %%%%%%%%%%%%%%%%%%%%
 door 2 -> U04 6
 
-@screen P2 "2. EMELET" left=- right=- up=- down=P1
+@screen P2 "3-4. EMELET" left=- right=- up=- down=P1
+prop graffiti 40 140 love
+prop graffiti 110 44 zona
+prop bulb 100
 ####################
 #..................#
-#..o......o........#
-#..................#
-#..................#
-#.......====.......#
-#..................#
-#..................#
-#..............H...#
-#..............H...#
-#==============H===#
+#.KK.....KK........#
+#.LL.....LL........#
+#=============\....#
+#..............\...#
+#..........KK...\..#
+#..........LL....\.#
+#....../===========#
+#...../............#
+#..../..KK.........#

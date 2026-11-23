@@ -272,99 +272,190 @@ def paint_street(d, scr, rnd):
 
 
 # ---------------------------------------------------------------- panel house
-PANEL_ROWS = [(BLACK, DGREY, GREY)] * 25
+PANEL_ROWS = [(BLACK, DGREY, GREY)] * 2 + [(GREY, DGREY, BROWN)] * 22 + [(BLACK, DGREY, GREY)]
+SPRAY = {
+    "c": ["#..#.", "#..#.", "#..#.", "#..#.", "#####", "....#"],
+    "o": [".##.", "#..#", "#..#", "#..#", "#..#", ".##."],
+    "j": ["#..#", "#..#", "#.##", "##.#", "#..#", "#..#"],
+    "z": ["#.#.#", "#.#.#", ".###.", ".###.", "#.#.#", "#.#.#"],
+    "i": ["#..#", "#..#", "#.##", "##.#", "#..#", "#..#"],
+    "w": ["###.", "#..#", "###.", "#..#", "#..#", "###."],
+    "v": ["#..#", "#..#", "#..#", "#..#", ".##.", ".##."],
+    "s": ["###.", "...#", ".##.", "...#", "...#", "###."],
+    "n": ["#..#", "#..#", "####", "#..#", "#..#", "#..#"],
+    "a": [".##.", "#..#", "#..#", "####", "#..#", "#..#"],
+    "l": ["#...", "#...", "#...", "#...", "#...", "####"],
+    "e": ["####", "#...", "###.", "#...", "#...", "####"],
+    "x": ["#..#", "#..#", ".##.", ".##.", "#..#", "#..#"],
+    " ": ["..", "..", "..", "..", "..", ".."],
+}
+SPRAY_COLOURS = {"coj ziw": WHITE, "zona": RED, "love": RED, "xxx": BLUE}
 
 
-def floor_like(key):
-    return key in ("=", "%", "#")
+def brick_variants(rnd):
+    """Unplastered brick: brown bricks lit red on top, dark grey mortar,
+    two courses a char row, half a brick offset."""
+    out = []
+    for kind in range(5):
+        cell = []
+        for y in range(8):
+            row = []
+            course = y // 4
+            for x in range(4):
+                if y % 4 == 3 or (x + course * 2) % 4 == 3:
+                    c = DGREY
+                elif y % 4 == 0 and kind != 3:
+                    c = RED
+                elif kind == 2 and rnd.random() < 0.3:
+                    c = DGREY
+                elif kind == 4 and course == 1:
+                    c = DGREY
+                else:
+                    c = BROWN
+                row.append(c)
+            cell.append(row)
+        out.append(cell)
+    return out
+
+
+def concrete_variants(rnd):
+    return make_variants(rnd, 5, lambda x, y, r: (DGREY if r.random() < 0.15 else GREY))
 
 
 def panel_wall(d, rnd):
-    d.rectangle((0, PLAY_TOP, 159, 191), GREY)
-    for _ in range(500):
-        x, y = rnd.randint(0, 159), rnd.randint(PLAY_TOP, 191)
-        d.point((x, y), DGREY)
-    for _ in range(12):
-        x, y = rnd.randint(0, 150), rnd.randint(PLAY_TOP, 180)
-        for i in range(rnd.randint(4, 12)):
-            d.point((x + rnd.randint(-2, 2), y + i), DGREY)
+    bricks = brick_variants(rnd)
+    weights = [bricks[0]] * 6 + bricks[1:]
+    texture(d, (0, PLAY_TOP, 159, 191), weights, rnd)
 
 
-def panel_paint_band(d, scr, rnd):
-    for r in range(11):
-        for c in range(20):
-            key = at(scr, c, r)
-            below = at(scr, c, r + 1)
-            if key in (".", "o", "H", "A", "D") and (below is None or floor_like(below)):
-                x, y = tile_xy(c, r)
-                d.rectangle((x, y + 6, x + 7, y + 15), GREEN)
-                d.line((x, y + 5, x + 7, y + 5), DGREY)
-                for _ in range(3):
-                    px, py = x + rnd.randint(0, 7), y + rnd.randint(7, 14)
-                    d.point((px, py), GREY)
-                    d.point((px + 1, py), GREY)
+def spray(d, x, y, text, colour):
+    gx = x
+    for ch in text:
+        glyph = SPRAY.get(ch, SPRAY[" "])
+        for gy, line in enumerate(glyph):
+            for i, c in enumerate(line):
+                if c == "#":
+                    d.rectangle((gx + i, y + gy * 2, gx + i, y + gy * 2 + 1), colour)
+                    if gy == len(glyph) - 1 and (gx + i) % 3 == 0:
+                        d.line((gx + i, y + gy * 2 + 2, gx + i, y + gy * 2 + 4), colour)
+        gx += len(glyph[0]) + 1
+    return gx
+
+
+def concrete_patch(d, box, rnd):
+    x0, y0, x1, y1 = box
+    x0, y0 = x0 - x0 % 4, y0 - y0 % 8
+    x1, y1 = x1 - x1 % 4 + 3, y1 - y1 % 8 + 7
+    texture(d, (x0, y0, x1, y1), concrete_variants(rnd), rnd)
+    d.rectangle((x0, y0, x1, y0), DGREY)
+    d.rectangle((x0, y1, x1, y1), BLACK)
+    for _ in range(3):
+        sx, sy = rnd.randint(x0, x1), rnd.randint(y0, y1)
+        for i in range(rnd.randint(3, 8)):
+            d.point((sx + rnd.randint(-1, 1), sy + i), DGREY)
+
+
+def stair_tile(d, x, y, rising_right):
+    """Side view of one tile of a flight: four steps of 4 pixels, the
+    concrete stringer 10 pixels under the slope, its soffit, and the
+    railing with a wooden handrail 14 pixels above it."""
+    for i in range(8):
+        u = i * 2
+        k = u // 4 if rising_right else (15 - u) // 4
+        tread = y + 12 - 4 * k
+        slope = y + 15 - u if rising_right else y + u
+        soffit = slope + 10
+        d.line((x + i, tread, x + i, soffit), GREY)
+        d.point((x + i, tread), GREY)
+        if (rising_right and u % 4 == 0) or (not rising_right and u % 4 == 2):
+            d.line((x + i, tread, x + i, tread + 3), DGREY)
+        d.point((x + i, soffit), DGREY)
+        d.point((x + i, soffit + 1), BLACK)
+        rail = slope - 14
+        d.point((x + i, rail), BROWN)
+        d.point((x + i, rail + 1), BROWN)
+        if i % 3 == 0:
+            d.line((x + i, rail + 2, x + i, tread - 1), DGREY)
 
 
 def panel_tile(d, scr, c, r, rnd):
     key = at(scr, c, r)
     x, y = tile_xy(c, r)
     if key == "#":
-        d.rectangle((x, y, x + 7, y + 15), DGREY)
-        for by in range(0, 16, 8):
-            off = 0 if (by // 8 + c) % 2 == 0 else 4
-            d.line((x, y + by, x + 7, y + by), BLACK)
-            d.line((x + off, y + by, x + off, y + by + 7), BLACK)
-            d.line((x + off + 1, y + by + 1, x + off + 3, y + by + 1), GREY)
-        if rnd.random() < 0.2:
-            d.line((x + 2, y + 3, x + 5, y + 11), BLACK)
+        texture(d, (x, y, x + 7, y + 15), concrete_variants(rnd), rnd)
+        d.line((x + 7, y, x + 7, y + 15), DGREY)
+        if rnd.random() < 0.3:
+            d.line((x + 1, y + rnd.randint(2, 10), x + 5, y + rnd.randint(4, 14)), BLUE if rnd.random() < 0.5 else BLACK)
     elif key == "=":
         d.rectangle((x, y, x + 7, y + 1), GREY)
-        d.rectangle((x, y + 2, x + 7, y + 4), DGREY)
-        d.rectangle((x, y + 5, x + 7, y + 5), BLACK)
-        for i in range(x, x + 8):
-            if (i + y) % 2 == 0:
-                d.point((i, y + 6), DGREY)
+        d.rectangle((x, y + 1, x + 7, y + 1), DGREY)
+        d.rectangle((x, y + 2, x + 7, y + 6), GREY)
+        d.rectangle((x, y + 7, x + 7, y + 7), DGREY)
+        d.rectangle((x, y + 8, x + 7, y + 8), BLACK)
     elif key == "%":
-        d.rectangle((x, y, x + 7, y + 1), GREY)
-        d.rectangle((x, y + 2, x + 7, y + 15), BLACK)
-        for ty in range(y + 3, y + 16, 4):
-            for tx in range(x, x + 8, 4):
-                if ((tx // 4) + (ty // 4)) % 2 == 0:
-                    d.rectangle((tx, ty, tx + 2, ty + 2), RED)
-    elif key == "H":
-        d.rectangle((x + 1, y, x + 1, y + 15), RED)
-        d.rectangle((x + 6, y, x + 6, y + 15), RED)
-        d.rectangle((x + 2, y, x + 2, y + 15), BLACK)
-        d.rectangle((x + 7, y, x + 7, y + 15), BLACK)
-        for ry in range(y + 1, y + 16, 4):
-            d.line((x + 1, ry, x + 6, ry), DGREY)
-            d.line((x + 1, ry + 1, x + 6, ry + 1), BLACK)
-    elif key == "o":
-        d.rectangle((x, y + 1, x + 7, y + 13), DGREY)
-        gradient(d, x + 1, x + 6, y + 2, y + 8, PURPLE, RED)
-        gradient(d, x + 1, x + 6, y + 9, y + 12, RED, YELLOW)
-        d.rectangle((x + 2, y + 9, x + 3, y + 12), BLACK)
-        d.line((x + 1, y + 7, x + 6, y + 7), DGREY)
-        d.line((x + 4, y + 2, x + 4, y + 12), DGREY)
-        d.point((x + 5, y + 4), WHITE)
-        d.rectangle((x - 1, y + 14, x + 8, y + 14), GREY)
+        d.rectangle((x, y, x + 7, y + 1), DGREY)
+        texture(d, (x, y + 2, x + 7, y + 15), concrete_variants(rnd), rnd)
+    elif key in ("/", "\\"):
+        stair_tile(d, x, y, key == "/")
     elif key == "A":
-        d.rectangle((x, y + 4, x + 7, y + 15), DGREY)
-        d.rectangle((x + 1, y + 6, x + 6, y + 15), BLACK)
+        d.rectangle((x - 1, y + 2, x + 8, y + 15), DGREY)
+        d.rectangle((x, y + 4, x + 7, y + 15), BLACK)
+        d.rectangle((x + 5, y + 6, x + 6, y + 15), YELLOW)
     elif key == "D":
-        d.rectangle((x, y, x + 0, y + 15), DGREY)
-        d.rectangle((x + 7, y, x + 7, y + 15), DGREY)
-        d.rectangle((x + 1, y, x + 6, y + 15), BLACK)
-        d.rectangle((x + 1, y, x + 3, y + 15), RED)
-        d.point((x + 3, y + 7), YELLOW)
+        d.rectangle((x - 1, y, x - 1, y + 15), DGREY)
+        d.rectangle((x + 8, y, x + 8, y + 15), DGREY)
+        d.rectangle((x, y, x + 7, y + 15), BLACK)
+        d.rectangle((x + 5, y, x + 6, y + 15), YELLOW)
+        d.rectangle((x + 1, y + 2, x + 2, y + 15), DGREY)
+    elif key in ("K", "L") and at(scr, c - 1, r) != key:
+        top = key == "K"
+        y0 = y + (4 if top else 0)
+        d.rectangle((x - 1, y0 - 1, x + 16, y + 15), DGREY)
+        d.rectangle((x, y0, x + 15, y + 15), BROWN)
+        for qy in range(y0 + 1, y + 16, 4):
+            for qx in range(x + 1 + (qy // 4) % 2 * 2, x + 15, 4):
+                d.point((qx, qy), DGREY)
+                if (qy // 4 + qx // 4) % 2 == 0:
+                    d.point((qx + 1, qy + 2), YELLOW)
+        d.line((x + 8, y0, x + 8, y + 15), DGREY)
+        if top:
+            d.rectangle((x + 6, y + 7, x + 9, y + 8), GREY)
+            d.point((x + 7, y + 11), BLACK)
+        else:
+            d.rectangle((x + 12, y + 1, x + 13, y + 2), YELLOW)
+
+
+def panel_props(d, scr, rnd):
+    for prop in scr["props"]:
+        name, x = prop[0], int(prop[1])
+        if name == "graffiti":
+            y, text = int(prop[2]), " ".join(prop[3:])
+            width = sum(len(SPRAY.get(ch, SPRAY[" "])[0]) + 1 for ch in text)
+            concrete_patch(d, (x - 4, y - 6, x + width + 3, y + 18), rnd)
+            spray(d, x, y, text, SPRAY_COLOURS.get(text, WHITE))
+            IMPORTANT.append((x - 2, y - 2, x + width, y + 16))
+        elif name == "mailboxes":
+            d.rectangle((x, 144, x + 23, 167), DGREY)
+            for my in range(146, 166, 5):
+                for mx in range(x + 1, x + 23, 6):
+                    d.rectangle((mx, my, mx + 4, my + 3), GREY)
+                    d.line((mx + 1, my + 1, mx + 3, my + 1), BLACK)
+                    if rnd.random() < 0.3:
+                        d.rectangle((mx, my, mx + 4, my + 3), BLACK)
+            IMPORTANT.append((x, 144, x + 23, 167))
+        elif name == "bulb":
+            d.line((x, PLAY_TOP, x, PLAY_TOP + 14), BLACK)
+            d.rectangle((x - 1, PLAY_TOP + 15, x + 1, PLAY_TOP + 17), GREY)
+            d.point((x, PLAY_TOP + 18), WHITE)
 
 
 def paint_panel(d, scr, rnd):
     panel_wall(d, rnd)
-    panel_paint_band(d, scr, rnd)
+    panel_props(d, scr, rnd)
     for r in range(11):
         for c in range(20):
-            panel_tile(d, scr, c, r, rnd)
+            if at(scr, c, r) != ".":
+                panel_tile(d, scr, c, r, rnd)
 
 
 THEMES = {"street": (paint_street, STREET_ROWS), "panel": (paint_panel, PANEL_ROWS)}

@@ -8,15 +8,20 @@ Project page (design, city map, memory budget):
 https://wiki.teletypegames.org/projects/escape-from-prypjat
 
 **State: prototype.** Five screens of the city map (the Zsuk, two street
-screens, the panel house stairwell and its second floor), painted in
-multicolor with raster colour splits; walking, jumping, one-way platforms,
-ladders, doors, screen-to-screen travel and the HUD. No enemies, parts,
+screens, and the panel house stairwell over two screens: unplastered brick,
+scrawled concrete, padded flat doors, flights of stairs in side view),
+painted in multicolor with raster colour splits; walking, jumping, stairs,
+one-way platforms, ladders, doors, screen-to-screen travel and the HUD. No enemies, parts,
 dosimeter or sound yet.
 
 ## Controls
 
-Joystick in port 2: left/right walk; up climbs a ladder, opens a door or jumps
-(in this order); down climbs down a ladder.
+Joystick in port 2: left/right walk (up and down stairs too); up climbs a
+ladder, opens a door or jumps (in this order); down climbs down a ladder.
+
+Stairs are the tiles `/` and `\\`: the feet follow their slope. Screens above
+each other overlap by one tile row (row 0 of the lower one is row 10 of the
+upper one), so a flight runs on across the edge.
 
 ## Build
 

@@ -7,7 +7,9 @@
 ; table: background, multicolor 1 and 2 of each of the 25 rows.
 ; A raster IRQ walks a schedule built from that table: at every
 ; row whose colours differ from the row above, and at the split,
-; it rewrites $d021-$d023 (and $d018) on the last line before it.
+; it rewrites $d021-$d023 at the end of the last line before the
+; row (in the right border) and $d018 at the very start of the
+; row's first line, before the VIC fetches its graphics.
 ; A char map is RLE: GFX_RUN, count, char repeats; any other
 ; byte is a char.
 ; -----------------------------------------------------------
@@ -193,19 +195,29 @@ irq:
         beq .frame
         clc
         adc #2
+        sta t_line
+        lda irq_bg,x
+        sta v_bg
+        lda irq_mc1,x
+        sta v_mc1
+        lda irq_mc2,x
+        sta v_mc2
+        lda irq_mem,x
+        sta v_mem
+        lda t_line
 -       cmp RASTER
         bne -
-        ldy #2
+        ldy #6
 -       dey
         bne -
-        lda irq_mem,x
-        sta VMCSB
-        lda irq_mc1,x
+        lda v_mc1
         sta BGMC1
-        lda irq_mc2,x
+        lda v_mc2
         sta BGMC2
-        lda irq_bg,x
+        lda v_bg
         sta BG
+        lda v_mem
+        sta VMCSB
         inx
         bne .next
 .frame: lda irq_bg,x

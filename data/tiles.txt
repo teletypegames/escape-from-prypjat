@@ -1,6 +1,7 @@
 ; The metatiles of the collision layer: <key> <name> <flags>
 ; flags: solid (blocks all sides), platform (one-way, from above),
-; ladder (climbable), door (enter with up), - (background)
+; ladder (climbable), door (enter with up), stair_r and stair_l
+; (stairs rising to the right or the left: walked on), - (background)
 ; What a tile looks like is up to the painter (tools/paint.py): the keys
 ; B (facade), o (window) and A (door top) only tell it where to draw.
 . empty -
@@ -12,3 +13,7 @@ o window -
 H ladder ladder
 A doortop -
 D door door
+/ stair_r stair_r
+\ stair_l stair_l
+K flatdoortop -
+L flatdoor -

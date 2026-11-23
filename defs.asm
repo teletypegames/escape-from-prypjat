@@ -90,6 +90,14 @@ F_SOLID    = 1
 F_PLATFORM = 2
 F_LADDER   = 4
 F_DOOR     = 8
+F_STAIR_R  = 16          ; a stair rising to the right (/)
+F_STAIR_L  = 32          ; a stair rising to the left (\)
+STAIR_SNAP = 3           ; the most a stair may move the feet a frame
+; Screens above each other overlap by one tile row: a point at y
+; on the lower screen is at y + OVERLAP_Y on the upper one.
+OVERLAP_Y  = (ROWS - 1) * 16
+STAIR_UP_Y = HERO_H      ; feet above this on a stair: the screen above
+STAIR_DOWN_Y = PLAY_BOTTOM - 6 ; feet below this: the screen below
 
 ; ---- joystick bits (active high after inversion) ----
 J_UP    = 1
@@ -151,6 +159,11 @@ area      = $39          ; the loaded area ($ff: none)
 script_lo = $3a
 script_hi = $3b
 script_left = $3c
+v_bg      = $40          ; the IRQ's next values, preloaded
+v_mc1     = $41
+v_mc2     = $42
+v_mem     = $43
+t_line    = $44
 irq_index = $3e          ; next entry of the raster schedule
 frame_flag = $3f         ; set by the bottom IRQ once a frame
 ; the raster schedule of the area: lines, then the registers

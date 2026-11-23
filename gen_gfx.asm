@@ -561,542 +561,586 @@ gfx_U05:
     !byte $f7, $f8, $f9, $f8, $f5, $fa, $f0, $f1, $f4, $f8, $fa, $f3, $f6, $f1, $f4
 
 area_panel_rows:
-    !byte $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c
-    !byte $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c
-    !byte $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c
-    !byte $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c
-    !byte $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c, $00, $0b, $0c
-area_panel_top_bytes = 1288
+    !byte $00, $0b, $0c, $00, $0b, $0c, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09
+    !byte $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09
+    !byte $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09
+    !byte $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09
+    !byte $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $0c, $0b, $09, $00, $0b, $0c
+area_panel_top_bytes = 1520
 area_panel_top_charset:
-    !byte $00, $2a, $15, $11, $11, $14, $14, $15
-    !byte $00, $55, $55, $55, $55, $55, $55, $15
-    !byte $00, $55, $55, $55, $55, $55, $55, $55
-    !byte $00, $2a, $15, $15, $15, $15, $15, $15
-    !byte $00, $55, $55, $51, $51, $54, $54, $55
-    !byte $b2, $95, $80, $b2, $b2, $95, $80, $b2
-    !byte $ac, $54, $00, $ac, $ac, $54, $00, $ac
-    !byte $00, $2a, $05, $05, $15, $15, $15, $15
-    !byte $00, $15, $45, $45, $55, $55, $55, $55
-    !byte $ac, $54, $00, $ac, $9c, $54, $00, $9c
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $a9, $aa, $aa, $aa
-    !byte $aa, $a6, $aa, $aa, $aa, $9a, $aa, $aa
-    !byte $aa, $a6, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a9, $a9, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $6a, $aa, $aa, $aa, $aa
-    !byte $9a, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $9a, $a6, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $9a, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $6a, $aa
-    !byte $aa, $aa, $69, $aa, $aa, $aa, $aa, $aa
-    !byte $b1, $95, $80, $b2, $b2, $95, $80, $b2
-    !byte $aa, $aa, $aa, $aa, $6a, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $9a, $aa
-    !byte $aa, $aa, $aa, $a6, $aa, $6a, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $9a, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $6a
-    !byte $aa, $aa, $a9, $a9, $aa, $aa, $aa, $aa
-    !byte $aa, $a9, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $a9, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $a9
-    !byte $aa, $aa, $a6, $aa, $aa, $aa, $a9, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $a9, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $aa, $a9, $aa, $55, $ff, $ff
-    !byte $a9, $55, $7f, $7f, $77, $5d, $75, $55
-    !byte $aa, $55, $7d, $7d, $65, $5d, $75, $55
-    !byte $aa, $aa, $a6, $aa, $aa, $55, $ff, $ff
-    !byte $a9, $aa, $9a, $aa, $aa, $aa, $a9, $aa
-    !byte $aa, $aa, $9a, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $aa, $aa, $aa, $55, $ff, $af
-    !byte $aa, $6a, $aa, $aa, $a9, $55, $ff, $ff
-    !byte $aa, $55, $7f, $7f, $77, $5d, $75, $55
-    !byte $aa, $a9, $aa, $aa, $aa, $55, $ff, $fe
-    !byte $aa, $6a, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $92, $95, $80, $92, $92, $55, $c0, $d3
-    !byte $ac, $54, $00, $ac, $9c, $54, $00, $ac
-    !byte $a9, $aa, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $fe, $eb, $ff, $ff
-    !byte $ff, $ff, $fe, $ff, $bf, $ff, $ff, $ff
-    !byte $ff, $ff, $fe, $ea, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $bf, $bf, $ff, $ff, $fe, $ff
-    !byte $55, $50, $50, $70, $70, $55, $aa, $aa
-    !byte $55, $55, $5d, $75, $7d, $55, $aa, $aa
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $af, $ff
-    !byte $fe, $ff, $fe, $ff, $ff, $ff, $ff, $ff
-    !byte $aa, $a9, $a9, $aa, $aa, $aa, $aa, $aa
-    !byte $ff, $ff, $ff, $fe, $ff, $ff, $ff, $ff
-    !byte $eb, $fe, $ff, $bf, $ff, $ff, $ff, $ff
-    !byte $ff, $fa, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $ea, $ff
-    !byte $fa, $ff, $ff, $fe, $fe, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $bf, $bf, $ff, $ff, $ff
-    !byte $ff, $af, $ff, $ff, $fe, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $bf, $ff, $ff, $ff
-    !byte $ff, $fa, $ff, $ff, $ff, $eb, $ff, $ff
-    !byte $ff, $eb, $ff, $ff, $ff, $ff, $fe, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $fe, $bf, $ff
-    !byte $ff, $ff, $af, $ff, $ff, $bf, $ff, $ff
-    !byte $ff, $ff, $ff, $eb, $ff, $ff, $fa, $ff
-    !byte $ff, $af, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $eb, $ff, $fa, $ff, $fe, $ff, $ff, $ff
-    !byte $d3, $d5, $c0, $d3, $d3, $d5, $c0, $d3
-    !byte $f4, $54, $00, $f4, $f4, $54, $00, $f4
-    !byte $af, $ff, $ff, $ff, $ff, $ff, $eb, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $eb, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ea, $ff, $ff, $ff, $ff, $ff, $fe, $ff
-    !byte $fa, $ff, $fa, $ff, $ff, $ff, $ff, $ff
-    !byte $aa, $aa, $55, $55, $55, $00, $66, $aa
-    !byte $aa, $aa, $55, $55, $55, $00, $66, $a9
-    !byte $aa, $aa, $55, $55, $55, $00, $65, $aa
-    !byte $aa, $aa, $55, $55, $55, $00, $56, $aa
-    !byte $aa, $aa, $aa, $aa, $a6, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $a6, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $a6
-    !byte $aa, $9a, $a9, $a6, $aa, $aa, $aa, $aa
-    !byte $b2, $95, $80, $b2, $72, $95, $80, $b2
-    !byte $a9, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $a9, $a9, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $6a, $a6, $a6, $9a, $a6, $6a, $6a
-    !byte $6a, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $a6, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $9a, $aa, $aa
-    !byte $aa, $a6, $aa, $6a, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a6, $aa, $a9, $aa, $aa
-    !byte $aa, $aa, $a9, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a6, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $6a, $aa, $aa, $aa, $aa, $aa
-    !byte $a6, $a9, $9a, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $a6, $aa, $6a
-    !byte $aa, $aa, $aa, $9a, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a6, $aa, $aa, $9a, $aa
-    !byte $aa, $6a, $aa, $aa, $aa, $a9, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $6a, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $66
-    !byte $aa, $6a, $aa, $aa, $6a, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $9a
-    !byte $aa, $a9, $aa, $aa, $aa, $aa, $aa, $6a
-    !byte $aa, $aa, $aa, $aa, $9a, $aa, $aa, $a9
-    !byte $aa, $aa, $66, $a6, $aa, $aa, $6a, $6a
-    !byte $9a, $9a, $aa, $9a, $6a, $6a, $aa, $aa
-    !byte $a6, $aa, $aa, $aa, $6a, $aa, $aa, $aa
-    !byte $aa, $aa, $a6, $aa, $aa, $aa, $aa, $aa
-    !byte $6a, $a6, $aa, $aa, $aa, $a9, $aa, $aa
-    !byte $9a, $96, $9a, $a6, $a9, $a9, $aa, $aa
-    !byte $aa, $6a, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $9a, $aa, $aa, $aa, $a6, $aa
-    !byte $aa, $aa, $aa, $a9, $a6, $aa, $aa, $aa
-    !byte $a9, $aa, $9a, $aa, $aa, $aa, $9a, $aa
-    !byte $aa, $aa, $aa, $a9, $aa, $a9, $aa, $aa
-    !byte $aa, $aa, $aa, $9a, $6a, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $a6, $aa
-    !byte $aa, $aa, $aa, $a9, $aa, $aa, $aa, $aa
-    !byte $aa, $9a, $aa, $9a, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $5a, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $a9, $aa, $a9, $a6
-    !byte $a6, $aa, $aa, $aa, $aa, $6a, $aa, $aa
-    !byte $aa, $aa, $6a, $aa, $a6, $aa, $6a, $6a
-    !byte $aa, $aa, $aa, $9a, $a6, $aa, $aa, $aa
-    !byte $aa, $a5, $aa, $aa, $aa, $aa, $aa, $a6
-    !byte $9a, $9a, $aa, $aa, $aa, $aa, $aa, $a9
-    !byte $a6, $9a, $a6, $a6, $6a, $a9, $6a, $aa
-    !byte $aa, $a9, $aa, $aa, $9a, $aa, $aa, $aa
-    !byte $aa, $9a, $aa, $aa, $6a, $aa, $aa, $aa
-    !byte $6a, $aa, $6a, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $9a, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a9, $aa, $aa, $6a, $aa
-    !byte $aa, $a9, $aa, $aa, $aa, $a9, $aa, $aa
-    !byte $9a, $aa, $aa, $aa, $a9, $aa, $aa, $aa
-    !byte $6a, $aa, $aa, $aa, $aa, $aa, $aa, $9a
-    !byte $aa, $a9, $aa, $aa, $aa, $a6, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $a9, $aa, $aa
-    !byte $aa, $aa, $a9, $aa, $aa, $a6, $aa, $aa
-    !byte $aa, $a6, $aa, $aa, $a9, $aa, $aa, $aa
-    !byte $aa, $a9, $aa, $6a, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $a9, $9a
-    !byte $aa, $6a, $6a, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a9, $aa, $aa, $aa, $9a
-    !byte $aa, $6a, $a6, $aa, $aa, $aa, $aa, $aa
-    !byte $6a, $aa, $aa, $aa, $aa, $a9, $9a, $aa
-    !byte $ff, $ff, $ff, $ff, $af, $ff, $ff, $ff
-    !byte $fe, $ff, $ff, $ff, $eb, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $eb, $ff, $ff
-    !byte $af, $ff, $fa, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $fe, $ff, $ff
-    !byte $a9, $aa, $aa, $6a, $9a, $aa, $aa, $aa
-    !byte $aa, $aa, $a5, $aa, $a6, $aa, $aa, $aa
-    !byte $a6, $6a, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $9a, $aa, $aa, $aa, $aa, $aa, $9a
-    !byte $aa, $aa, $6a, $aa, $aa, $aa, $aa, $9a
+    !byte $41, $01, $04, $10, $04, $00, $00, $03
+    !byte $15, $01, $15, $05, $01, $01, $31, $c1
+    !byte $fd, $a9, $a9, $55, $df, $9a, $9a, $55
+    !byte $a9, $a9, $a9, $55, $9a, $9a, $9a, $55
+    !byte $ed, $a9, $a9, $55, $5d, $59, $59, $55
+    !byte $f4, $a4, $a4, $54, $40, $40, $40, $40
+    !byte $a9, $a9, $a9, $55, $99, $99, $99, $55
+    !byte $fd, $a9, $a9, $55, $aa, $a9, $aa, $aa
+    !byte $ad, $ad, $ad, $55, $aa, $a9, $aa, $a0
+    !byte $fd, $a9, $a9, $55, $6a, $69, $6a, $0a
+    !byte $fd, $a9, $a9, $55, $5f, $5a, $5a, $55
+    !byte $fd, $a9, $a5, $55, $df, $9a, $56, $55
+    !byte $fd, $a9, $a9, $55, $df, $55, $55, $55
+    !byte $1c, $30, $14, $04, $00, $01, $00, $00
+    !byte $74, $64, $64, $54, $40, $40, $40, $40
+    !byte $00, $00, $00, $01, $03, $06, $0e, $15
+    !byte $fd, $a9, $a9, $55, $dd, $99, $99, $55
+    !byte $aa, $9a, $aa, $ae, $aa, $a9, $aa, $55
+    !byte $a0, $9a, $aa, $ab, $aa, $a9, $aa, $55
+    !byte $0a, $5a, $6a, $6e, $6a, $69, $6a, $55
+    !byte $aa, $9a, $aa, $aa, $aa, $aa, $aa, $55
+    !byte $7d, $69, $69, $55, $5f, $5a, $5a, $55
+    !byte $01, $41, $01, $00, $00, $05, $00, $00
+    !byte $39, $69, $e9, $55, $9a, $55, $55, $55
+    !byte $aa, $9a, $aa, $ae, $aa, $a9, $aa, $aa
+    !byte $aa, $9a, $aa, $aa, $aa, $a9, $aa, $aa
+    !byte $6a, $5a, $6a, $6e, $6a, $69, $6a, $6a
+    !byte $aa, $fa, $fa, $aa, $aa, $aa, $aa, $aa
+    !byte $01, $01, $41, $05, $01, $15, $01, $05
+    !byte $7e, $6a, $69, $55, $5d, $59, $59, $55
+    !byte $fd, $a9, $a9, $95, $ef, $aa, $9a, $59
+    !byte $01, $00, $44, $40, $00, $51, $04, $00
+    !byte $00, $44, $00, $30, $0c, $0c, $07, $13
+    !byte $00, $55, $00, $00, $00, $00, $00, $55
+    !byte $1d, $19, $19, $15, $01, $01, $01, $01
+    !byte $f6, $a6, $a5, $55, $d7, $96, $96, $55
+    !byte $fd, $a9, $a9, $95, $6f, $6a, $5a, $59
+    !byte $01, $11, $05, $11, $01, $05, $01, $01
+    !byte $40, $04, $01, $11, $01, $04, $50, $04
+    !byte $c1, $c5, $31, $31, $01, $05, $51, $05
+    !byte $ff, $a9, $a9, $55, $9a, $9a, $9a, $55
+    !byte $ff, $00, $00, $10, $00, $04, $04, $04
+    !byte $aa, $00, $10, $10, $0c, $0c, $1c, $0d
+    !byte $aa, $45, $90, $00, $37, $33, $33, $33
+    !byte $aa, $00, $05, $04, $4c, $1c, $0d, $1c
+    !byte $aa, $05, $50, $00, $c7, $c3, $c3, $d3
+    !byte $ff, $00, $14, $00, $11, $40, $05, $11
+    !byte $ff, $a9, $a9, $55, $9a, $55, $55, $55
+    !byte $15, $15, $15, $15, $01, $01, $01, $01
+    !byte $14, $01, $00, $10, $00, $04, $03, $3c
+    !byte $03, $03, $17, $03, $1d, $4c, $0d, $1d
+    !byte $c0, $c0, $d4, $c0, $33, $73, $37, $33
+    !byte $f1, $f0, $f5, $f4, $4c, $1c, $0d, $1c
+    !byte $3c, $3c, $3c, $3c, $d3, $c3, $c7, $d7
+    !byte $04, $00, $10, $10, $00, $00, $10, $01
+    !byte $11, $05, $50, $00, $04, $00, $00, $11
+    !byte $00, $00, $40, $c0, $90, $b0, $94, $5c
+    !byte $00, $00, $00, $10, $00, $04, $10, $04
+    !byte $01, $01, $01, $11, $01, $05, $11, $05
+    !byte $15, $01, $01, $11, $01, $05, $01, $01
+    !byte $15, $05, $54, $00, $04, $00, $00, $ff
+    !byte $10, $10, $10, $10, $00, $04, $04, $ff
+    !byte $00, $00, $14, $00, $11, $40, $05, $ff
+    !byte $11, $05, $50, $00, $04, $00, $00, $ff
+    !byte $fd, $aa, $a9, $55, $df, $9a, $9a, $55
+    !byte $01, $05, $01, $41, $51, $11, $01, $01
+    !byte $44, $00, $40, $41, $04, $14, $00, $01
+    !byte $01, $11, $01, $01, $01, $41, $01, $01
+    !byte $fd, $a9, $a9, $55, $aa, $a9, $aa, $a0
+    !byte $a9, $a9, $a9, $55, $aa, $aa, $aa, $aa
+    !byte $04, $11, $15, $10, $00, $00, $00, $0f
+    !byte $01, $01, $01, $41, $45, $41, $f5, $01
+    !byte $40, $14, $00, $04, $00, $70, $0f, $00
+    !byte $01, $01, $01, $15, $11, $51, $01, $f1
+    !byte $fd, $a9, $a9, $56, $de, $9a, $9a, $65
+    !byte $f5, $a5, $a5, $55, $d5, $95, $95, $55
+    !byte $00, $00, $00, $40, $3f, $00, $10, $10
+    !byte $01, $01, $01, $41, $f1, $01, $41, $01
+    !byte $01, $00, $04, $00, $00, $01, $11, $00
+    !byte $05, $05, $51, $01, $11, $05, $01, $41
+    !byte $00, $01, $00, $34, $0c, $0d, $03, $01
+    !byte $01, $01, $11, $05, $01, $01, $01, $c1
+    !byte $00, $00, $00, $00, $00, $30, $0f, $00
+    !byte $05, $05, $01, $01, $01, $05, $11, $f1
+    !byte $00, $04, $01, $40, $04, $00, $00, $10
+    !byte $40, $00, $01, $00, $40, $00, $00, $04
+    !byte $05, $01, $01, $15, $11, $05, $05, $11
+    !byte $04, $10, $44, $00, $41, $04, $40, $00
+    !byte $40, $00, $10, $00, $14, $00, $00, $44
+    !byte $40, $00, $00, $10, $10, $01, $70, $0c
+    !byte $41, $01, $01, $11, $11, $01, $41, $01
+    !byte $00, $00, $05, $00, $00, $30, $4c, $43
+    !byte $01, $01, $11, $11, $01, $01, $11, $05
+    !byte $00, $00, $01, $40, $50, $00, $50, $01
+    !byte $00, $00, $00, $04, $01, $07, $0c, $30
+    !byte $01, $01, $01, $41, $31, $c1, $01, $05
+    !byte $00, $00, $00, $00, $01, $00, $00, $40
+    !byte $01, $01, $01, $05, $01, $01, $05, $01
+    !byte $00, $04, $00, $00, $10, $00, $11, $41
+    !byte $00, $00, $50, $00, $00, $70, $30, $0c
+    !byte $40, $10, $00, $00, $01, $00, $05, $00
+    !byte $05, $01, $01, $01, $11, $01, $01, $41
+    !byte $00, $40, $40, $44, $01, $00, $00, $04
+    !byte $01, $01, $01, $01, $01, $55, $05, $01
+    !byte $00, $00, $00, $00, $00, $00, $00, $01
+    !byte $01, $45, $01, $05, $01, $11, $01, $01
+    !byte $00, $50, $50, $04, $00, $10, $04, $00
+    !byte $01, $41, $01, $01, $05, $01, $01, $01
+    !byte $00, $01, $01, $00, $40, $00, $40, $40
+    !byte $00, $00, $00, $14, $00, $05, $00, $00
+    !byte $01, $10, $00, $01, $01, $00, $00, $01
+    !byte $c5, $31, $01, $01, $05, $11, $01, $01
+    !byte $04, $04, $00, $01, $01, $04, $10, $00
+    !byte $01, $01, $11, $01, $01, $01, $05, $11
+    !byte $40, $00, $00, $10, $00, $00, $00, $00
+    !byte $50, $40, $40, $00, $45, $40, $00, $00
+    !byte $01, $01, $01, $11, $05, $15, $01, $41
+    !byte $00, $04, $30, $0c, $07, $10, $00, $00
+    !byte $05, $11, $45, $01, $c1, $35, $41, $01
+    !byte $00, $10, $00, $10, $04, $00, $01, $00
+    !byte $01, $11, $01, $11, $05, $01, $01, $01
+    !byte $0c, $03, $03, $00, $04, $00, $00, $00
+    !byte $01, $01, $01, $c1, $c5, $31, $31, $01
+    !byte $c1, $31, $01, $01, $01, $01, $41, $01
+    !byte $30, $0c, $0d, $43, $50, $00, $50, $01
+    !byte $01, $05, $05, $01, $c1, $c1, $31, $05
+    !byte $00, $00, $00, $04, $01, $04, $00, $00
+    !byte $11, $01, $01, $01, $01, $01, $01, $11
+    !byte $01, $01, $01, $01, $01, $01, $01, $41
+    !byte $01, $01, $30, $4c, $03, $01, $00, $41
+    !byte $0c, $13, $43, $01, $00, $41, $01, $01
+    !byte $01, $11, $41, $c1, $c1, $71, $31, $01
+    !byte $00, $00, $01, $00, $00, $55, $04, $01
+    !byte $11, $41, $01, $01, $01, $11, $01, $01
+    !byte $00, $40, $00, $00, $04, $01, $01, $00
+    !byte $41, $05, $11, $11, $01, $15, $11, $01
+    !byte $11, $50, $11, $00, $40, $00, $40, $00
+    !byte $fd, $a9, $a5, $55, $df, $99, $9a, $55
+    !byte $09, $09, $e9, $55, $9a, $9a, $9a, $55
+    !byte $55, $04, $04, $01, $00, $00, $40, $11
+    !byte $55, $40, $50, $41, $00, $01, $10, $00
+    !byte $55, $00, $10, $04, $00, $45, $00, $44
+    !byte $00, $04, $50, $40, $00, $11, $00, $10
+    !byte $01, $05, $51, $41, $01, $11, $01, $11
+    !byte $10, $04, $04, $01, $00, $00, $40, $11
+    !byte $10, $00, $00, $40, $4c, $0c, $0c, $5c
+    !byte $10, $40, $50, $41, $cc, $cd, $dc, $cc
+    !byte $14, $00, $00, $00, $7c, $3d, $c3, $c3
+    !byte $10, $04, $04, $01, $30, $30, $70, $31
+    !byte $00, $00, $10, $04, $c3, $c7, $cc, $cc
+    !byte $14, $10, $10, $00, $c0, $c1, $30, $31
+    !byte $01, $11, $51, $01, $01, $01, $01, $01
+    !byte $05, $41, $01, $41, $41, $41, $05, $01
+    !byte $10, $00, $00, $40, $44, $00, $00, $50
+    !byte $13, $43, $53, $43, $0c, $0d, $1c, $0c
+    !byte $f0, $f0, $f0, $f0, $cc, $cc, $cc, $dc
+    !byte $d3, $c7, $c7, $c3, $c3, $c3, $7c, $3d
+    !byte $3f, $3f, $30, $30, $70, $31, $30, $31
+    !byte $cc, $cc, $df, $cf, $cc, $cd, $cc, $cc
+    !byte $30, $30, $f0, $f4, $30, $75, $30, $74
+    !byte $14, $40, $51, $45, $00, $05, $14, $00
+    !byte $11, $05, $11, $01, $01, $05, $01, $11
+    !byte $41, $40, $00, $01, $00, $00, $44, $00
+    !byte $00, $00, $10, $04, $00, $45, $00, $ff
+    !byte $10, $04, $04, $01, $00, $00, $40, $ff
+    !byte $18, $18, $09, $44, $54, $10, $00, $ff
+    !byte $20, $20, $20, $40, $44, $00, $00, $ff
+    !byte $18, $48, $58, $41, $00, $01, $10, $ff
+    !byte $24, $20, $20, $00, $40, $01, $00, $ff
+    !byte $10, $04, $10, $00, $00, $04, $00, $10
+    !byte $04, $04, $00, $00, $00, $40, $04, $00
+    !byte $45, $10, $01, $00, $15, $00, $00, $00
+    !byte $01, $01, $45, $15, $45, $41, $01, $01
+    !byte $00, $04, $14, $00, $04, $00, $01, $00
+    !byte $01, $05, $15, $01, $05, $01, $01, $01
+    !byte $fd, $a9, $a9, $95, $ef, $65, $59, $59
+    !byte $11, $01, $40, $00, $40, $44, $01, $40
+    !byte $11, $01, $41, $01, $41, $45, $01, $41
+    !byte $00, $00, $10, $40, $3c, $03, $00, $45
+    !byte $05, $01, $01, $01, $01, $f1, $41, $01
+    !byte $14, $00, $00, $00, $04, $30, $0c, $0c
+    !byte $01, $45, $01, $01, $01, $01, $01, $11
+    !byte $04, $00, $01, $00, $00, $41, $41, $00
+    !byte $41, $05, $41, $01, $01, $01, $01, $01
+    !byte $ff, $a9, $a5, $55, $9a, $99, $9a, $55
+    !byte $03, $03, $00, $10, $40, $41, $04, $11
+    !byte $01, $01, $c1, $d1, $71, $71, $05, $11
+    !byte $00, $04, $10, $00, $00, $50, $00, $00
+    !byte $01, $41, $00, $05, $01, $00, $15, $00
+    !byte $05, $01, $11, $01, $41, $01, $01, $01
 area_panel_top_colour:
-    !byte $08, $08, $08, $08, $08, $0a, $0a, $08, $08, $0a, $08, $08, $08, $08, $08, $08
-    !byte $08, $08, $08, $08, $08, $0a, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $0d, $0d, $0d, $0c, $0c, $0d, $08, $0d, $0d, $0d, $0c, $0d, $0d, $0d, $0a, $0d
-    !byte $0d, $0d, $0d, $0d, $0f, $0f, $0d, $0d, $08, $0d, $0d, $0d, $0d, $0d, $0d, $0d
-    !byte $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $08
-    !byte $08, $08, $08, $08, $08, $08, $08, $0a, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $08, $08, $08, $08, $08, $08, $08, $0d, $0d, $0d, $0d, $0d, $08, $08, $08, $08
-    !byte $08
-area_panel_bottom_bytes = 1872
+    !byte $08, $08, $0a, $08, $0a, $0a, $08, $0a, $08, $0a, $0a, $0a, $0a, $08, $0a, $08
+    !byte $0a, $0f, $08, $0f, $08, $0a, $08, $08, $0f, $08, $0f, $0f, $08, $0a, $0a, $08
+    !byte $08, $08, $0a, $0a, $0a, $08, $08, $08, $08, $08, $0e, $0e, $0e, $0e, $08, $08
+    !byte $08, $0e, $0e, $0e, $0e, $0e, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
+    !byte $0a, $08, $08, $08, $0a, $08, $08, $08, $08, $08, $0a, $0a, $08, $08, $08, $08
+    !byte $0e, $0e, $08, $08, $08, $08, $08, $08, $08, $08, $08, $0e, $08, $08, $0e, $0e
+    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $0e
+    !byte $08, $08, $08, $08, $08, $0e, $0e, $08, $08, $08, $08, $0e, $0e, $0e, $08, $08
+    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $0a, $09, $08, $08, $08, $08, $08
+    !byte $08, $0a, $0a, $0a, $0a, $0a, $0a, $08, $08, $08, $0a, $0a, $0a, $0a, $0a, $0a
+    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $0a
+    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
+area_panel_bottom_bytes = 2008
 area_panel_bottom_charset:
-    !byte $00, $55, $55, $55, $55, $55, $55, $55
-    !byte $00, $2a, $15, $15, $15, $15, $15, $15
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $a6, $aa, $aa, $aa, $a9, $aa, $aa
-    !byte $aa, $a9, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $9a, $6a, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $a5, $a9, $a6, $a9, $aa, $aa, $aa, $aa
-    !byte $9a, $aa, $aa, $aa, $a6, $6a, $aa, $aa
-    !byte $b2, $95, $80, $b2, $b2, $95, $80, $b2
-    !byte $ac, $54, $00, $ac, $ac, $54, $00, $ac
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $9a, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $a9
-    !byte $a6, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $55, $50, $50, $70, $70, $55, $aa, $aa
-    !byte $55, $55, $5d, $75, $7d, $55, $aa, $a9
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $a6, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $a6
-    !byte $aa, $6a, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $00, $15, $45, $45, $55, $55, $55, $55
-    !byte $aa, $aa, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $9a, $aa, $aa, $55, $ff, $eb
-    !byte $aa, $aa, $aa, $aa, $aa, $55, $ff, $af
-    !byte $aa, $aa, $aa, $aa, $a9, $55, $ff, $ff
-    !byte $92, $95, $80, $92, $92, $55, $c0, $d3
-    !byte $aa, $aa, $aa, $aa, $aa, $55, $ff, $fe
-    !byte $a6, $aa, $9a, $aa, $aa, $55, $ff, $bf
-    !byte $9a, $aa, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $aa, $aa, $aa, $55, $ff, $fa
-    !byte $aa, $aa, $aa, $a9, $aa, $aa, $aa, $aa
-    !byte $aa, $9a, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $aa, $a6, $a6, $55, $ff, $eb
-    !byte $aa, $aa, $9a, $aa, $aa, $55, $ff, $ff
-    !byte $00, $00, $00, $00, $00, $00, $00, $00
-    !byte $ff, $ff, $ff, $fa, $ff, $fe, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $bf, $ff, $ff
-    !byte $ff, $ff, $fa, $af, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $fa, $ff
-    !byte $fa, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $ea, $ff
-    !byte $d3, $d5, $c0, $d3, $d3, $95, $c0, $d3
-    !byte $f4, $54, $00, $f4, $f4, $54, $00, $f4
-    !byte $ff, $fe, $ff, $ff, $ff, $ff, $fa, $ff
-    !byte $ff, $bf, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $eb, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $fe, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $fe, $fa, $ff
-    !byte $ff, $ff, $aa, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $af, $ff
-    !byte $af, $ff, $eb, $ff, $ff, $fa, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $eb, $eb, $ff, $ff
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $9a
-    !byte $aa, $aa, $aa, $aa, $a9, $a9, $aa, $a9
-    !byte $fe, $ff, $ff, $ff, $ff, $fa, $ff, $ff
-    !byte $bf, $ff, $ff, $ff, $ff, $ff, $fa, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $fa, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $af, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $fa, $ff, $ff, $ff
-    !byte $ff, $ff, $fe, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $bf, $ff, $ff, $eb, $ff, $ff
-    !byte $ff, $fa, $ff, $ff, $ff, $ff, $fa, $ff
-    !byte $aa, $aa, $55, $55, $55, $00, $66, $aa
-    !byte $aa, $aa, $55, $55, $55, $00, $66, $a6
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $66, $aa
-    !byte $aa, $aa, $55, $55, $55, $00, $66, $a9
-    !byte $aa, $aa, $9a, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $6a
-    !byte $aa, $a6, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $a9, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $9a, $9a, $9a
-    !byte $aa, $aa, $aa, $aa, $aa, $6a, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $9a, $aa, $aa, $aa
-    !byte $aa, $aa, $a9, $aa, $aa, $aa, $a9, $aa
-    !byte $aa, $aa, $aa, $aa, $69, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $a9, $aa, $aa, $aa
-    !byte $aa, $aa, $a9, $a6, $aa, $aa, $a9, $aa
-    !byte $a9, $a9, $aa, $aa, $9a, $a6, $aa, $a6
-    !byte $00, $2a, $15, $11, $11, $14, $14, $15
-    !byte $00, $55, $55, $55, $55, $55, $55, $15
-    !byte $aa, $aa, $aa, $6a, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $a9, $6a, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $55, $55, $40, $40
-    !byte $aa, $aa, $aa, $aa, $55, $55, $01, $01
-    !byte $aa, $a9, $96, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $a6, $aa, $6a
-    !byte $a6, $aa, $aa, $aa, $a6, $aa, $aa, $aa
-    !byte $aa, $aa, $6a, $aa, $aa, $aa, $aa, $aa
-    !byte $9a, $aa, $aa, $aa, $6a, $aa, $aa, $aa
-    !byte $aa, $aa, $a5, $a9, $9a, $a6, $a9, $a6
-    !byte $6a, $a9, $aa, $a6, $9a, $aa, $aa, $aa
-    !byte $a9, $aa, $aa, $aa, $aa, $aa, $9a, $aa
-    !byte $aa, $9a, $aa, $aa, $aa, $a6, $aa, $aa
-    !byte $9a, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $9a, $9a, $aa, $aa
-    !byte $a9, $aa, $aa, $aa, $a6, $aa, $aa, $aa
-    !byte $aa, $6a, $6a, $9a, $aa, $69, $aa, $aa
-    !byte $aa, $aa, $6a, $aa, $aa, $9a, $aa, $a6
-    !byte $aa, $aa, $aa, $aa, $a6, $aa, $aa, $aa
-    !byte $00, $2a, $05, $05, $15, $15, $15, $15
-    !byte $aa, $aa, $a9, $aa, $aa, $aa, $aa, $aa
-    !byte $40, $40, $40, $40, $40, $40, $40, $40
-    !byte $01, $01, $01, $01, $01, $01, $01, $01
-    !byte $aa, $9a, $9a, $a6, $9a, $6a, $aa, $aa
+    !byte $01, $00, $00, $14, $10, $50, $00, $40
+    !byte $41, $15, $01, $05, $01, $41, $01, $01
+    !byte $fd, $a9, $a9, $55, $df, $9a, $9a, $55
+    !byte $fd, $a9, $a5, $55, $df, $9a, $56, $55
+    !byte $fd, $a9, $a9, $55, $df, $55, $55, $55
+    !byte $a9, $a9, $a9, $55, $9a, $9a, $9a, $55
+    !byte $fd, $a9, $a9, $56, $de, $99, $99, $65
+    !byte $fd, $aa, $a9, $55, $df, $9a, $9a, $55
+    !byte $00, $00, $40, $c0, $90, $b0, $94, $5c
+    !byte $15, $15, $15, $15, $01, $01, $01, $01
+    !byte $aa, $9a, $aa, $ae, $aa, $a9, $aa, $aa
+    !byte $aa, $9a, $aa, $aa, $aa, $a9, $aa, $aa
+    !byte $6a, $5a, $6a, $6e, $6a, $69, $6a, $6a
     !byte $aa, $9a, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $ac, $54, $00, $6c, $ac, $54, $00, $ac
-    !byte $aa, $aa, $a9, $a9, $6a, $9a, $a6, $9a
-    !byte $aa, $aa, $aa, $96, $9a, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $a9, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $a6, $55, $ff, $fe
-    !byte $aa, $aa, $6a, $aa, $aa, $55, $ff, $bf
-    !byte $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7e
-    !byte $aa, $a9, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $6a, $aa, $aa, $55, $ff, $ff
-    !byte $a9, $a6, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $aa, $aa, $aa, $55, $ff, $eb
-    !byte $6a, $aa, $aa, $aa, $aa, $55, $ff, $af
-    !byte $aa, $aa, $aa, $aa, $a6, $55, $ff, $ff
-    !byte $ac, $54, $00, $ac, $9c, $54, $00, $ac
-    !byte $6a, $aa, $a6, $aa, $aa, $55, $ff, $ff
-    !byte $a9, $aa, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $ff, $eb, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $7f, $7f, $7f, $7f, $7f, $7f, $7f, $7f
-    !byte $ff, $af, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $af, $ff, $fe, $ff, $ff, $ff, $ff, $ff
-    !byte $fa, $ff, $fa, $ff, $ff, $eb, $ff, $ff
-    !byte $eb, $ff, $ff, $ff, $ff, $ff, $af, $ff
-    !byte $ff, $af, $ff, $ff, $eb, $eb, $ff, $ff
-    !byte $af, $af, $ff, $ff, $ff, $fe, $ff, $ff
-    !byte $ff, $fe, $af, $ff, $ff, $fe, $ff, $ff
-    !byte $ff, $ff, $ab, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $ff, $af, $ff, $ff
-    !byte $ff, $ff, $fa, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ea, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $eb, $ff, $ff, $ff
-    !byte $d3, $d5, $c0, $d3, $d2, $d5, $c0, $d3
-    !byte $e4, $54, $00, $f4, $f4, $54, $00, $f4
-    !byte $eb, $ff, $ff, $fe, $fa, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $bf, $ff, $ff, $ff, $ff
-    !byte $eb, $ff, $ff, $ff, $ff, $af, $ff, $ff
-    !byte $ff, $ff, $fa, $ff, $fa, $ff, $af, $ff
-    !byte $fa, $ff, $ff, $ff, $ae, $ff, $ff, $ff
-    !byte $ff, $ff, $fe, $ff, $fe, $ff, $ff, $ff
-    !byte $ff, $ff, $bf, $ff, $bf, $ff, $eb, $ff
-    !byte $aa, $aa, $00, $fc, $fc, $fc, $00, $00
-    !byte $aa, $aa, $00, $00, $00, $00, $00, $fc
-    !byte $00, $00, $00, $fc, $fc, $fc, $00, $00
-    !byte $fc, $fc, $00, $00, $00, $00, $00, $fc
-    !byte $a9, $a9, $a6, $9a, $a9, $a6, $96, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $6a, $aa, $6a
-    !byte $a9, $aa, $a6, $9a, $aa, $aa, $aa, $aa
-    !byte $a6, $6a, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a9, $aa, $6a, $9a, $aa
-    !byte $6a, $aa, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $9a, $a9, $a9, $a9, $aa, $aa, $a9, $aa
-    !byte $9a, $aa, $aa, $aa, $a9, $a9, $aa, $9a
-    !byte $aa, $aa, $aa, $a6, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $a6, $aa, $aa, $aa, $aa, $aa
-    !byte $9a, $aa, $aa, $aa, $a9, $aa, $aa, $aa
-    !byte $a6, $9a, $aa, $aa, $aa, $6a, $aa, $aa
-    !byte $aa, $aa, $aa, $9a, $aa, $aa, $aa, $aa
-    !byte $a6, $a6, $aa, $aa, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $9a, $aa, $9a, $aa, $aa, $aa
-    !byte $9a, $aa, $aa, $aa, $aa, $a6, $aa, $aa
-    !byte $aa, $aa, $9a, $aa, $aa, $aa, $a9, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $6a, $aa
-    !byte $aa, $aa, $aa, $6a, $aa, $aa, $6a, $aa
-    !byte $aa, $aa, $6a, $aa, $6a, $aa, $aa, $aa
-    !byte $9a, $aa, $aa, $9a, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $a9, $a9, $a9, $a9
-    !byte $aa, $aa, $aa, $a6, $aa, $aa, $69, $aa
-    !byte $aa, $a6, $aa, $aa, $aa, $a6, $aa, $aa
-    !byte $aa, $9a, $aa, $aa, $aa, $69, $aa, $aa
-    !byte $aa, $aa, $a6, $aa, $aa, $aa, $a6, $aa
-    !byte $aa, $aa, $aa, $99, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $6a, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $a9, $aa, $a9, $aa, $aa
-    !byte $a9, $9a, $6a, $9a, $aa, $aa, $aa, $aa
-    !byte $a6, $aa, $a6, $aa, $aa, $aa, $a9, $aa
-    !byte $aa, $a6, $aa, $6a, $9a, $a6, $aa, $aa
-    !byte $aa, $aa, $aa, $a6, $aa, $aa, $9a, $aa
-    !byte $aa, $a9, $aa, $aa, $aa, $aa, $aa, $a6
-    !byte $aa, $aa, $a6, $aa, $aa, $a9, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $a6, $aa, $aa
-    !byte $aa, $a6, $aa, $a6, $aa, $aa, $aa, $aa
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $aa, $a5
-    !byte $aa, $aa, $aa, $aa, $a6, $aa, $aa, $a6
-    !byte $aa, $aa, $aa, $aa, $aa, $aa, $a9, $aa
-    !byte $aa, $aa, $a6, $aa, $aa, $9a, $aa, $aa
-    !byte $aa, $6a, $aa, $aa, $aa, $9a, $aa, $6a
-    !byte $aa, $aa, $aa, $a9, $aa, $aa, $69, $aa
-    !byte $aa, $aa, $5a, $aa, $aa, $aa, $aa, $aa
-    !byte $6a, $aa, $aa, $aa, $aa, $a9, $aa, $aa
-    !byte $aa, $aa, $a9, $aa, $aa, $55, $ff, $ff
-    !byte $9a, $aa, $9a, $9a, $a6, $55, $ff, $ff
-    !byte $6a, $6a, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $a9, $aa, $aa, $6a, $55, $ff, $ff
-    !byte $aa, $aa, $a9, $aa, $a9, $55, $ff, $ff
-    !byte $aa, $aa, $a9, $aa, $aa, $55, $ff, $ab
-    !byte $aa, $aa, $aa, $a5, $aa, $55, $ff, $ff
-    !byte $aa, $6a, $6a, $aa, $6a, $55, $ff, $eb
-    !byte $aa, $aa, $aa, $aa, $6a, $55, $ff, $af
-    !byte $a6, $aa, $aa, $aa, $aa, $55, $ff, $ff
-    !byte $aa, $aa, $aa, $aa, $6a, $55, $ff, $ff
-    !byte $b2, $95, $80, $b2, $72, $95, $80, $b2
-    !byte $aa, $9a, $aa, $a9, $aa, $55, $ff, $af
-    !byte $ff, $ff, $ff, $ff, $ff, $ff, $eb, $ff
-    !byte $ff, $eb, $ff, $ff, $ff, $fa, $ff, $ff
-    !byte $ff, $fe, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ea, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $bf, $ff, $ff, $eb, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $fa, $ff, $ff, $ff, $ff
-    !byte $af, $ff, $ff, $ff, $ff, $ff, $bf, $ff
-    !byte $fe, $af, $ff, $ff, $eb, $ff, $ff, $ff
-    !byte $bf, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $af, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $ff, $fe, $ff, $ff, $ff
-    !byte $eb, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $ff, $eb, $ff, $ff, $ff, $ff
-    !byte $fe, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    !byte $ff, $fa, $bf, $ff, $ff, $fe, $ff, $ff
-    !byte $ff, $ff, $ff, $fe, $ff, $ff, $fa, $ff
-    !byte $ff, $eb, $ff, $bf, $ff, $ff, $ff, $ff
-    !byte $ff, $ff, $fe, $ff, $ff, $ff, $af, $ff
-    !byte $ff, $ff, $bf, $ff, $ff, $ff, $ff, $ff
-    !byte $aa, $aa, $55, $55, $55, $00, $65, $aa
-    !byte $aa, $aa, $55, $55, $55, $00, $66, $9a
-    !byte $aa, $aa, $55, $55, $55, $00, $66, $69
-    !byte $00, $55, $55, $51, $51, $54, $54, $55
-    !byte $aa, $aa, $a9, $aa, $aa, $a9, $aa, $aa
-    !byte $9a, $9a, $9a, $aa, $aa, $aa, $aa, $aa
-    !byte $d3, $95, $c0, $d3, $d3, $d5, $c0, $d3
-    !byte $aa, $a9, $aa, $aa, $9a, $aa, $aa, $aa
-    !byte $aa, $aa, $6a, $aa, $aa, $aa, $aa, $6a
-    !byte $aa, $aa, $aa, $9a, $aa, $a9, $aa, $aa
+    !byte $00, $04, $00, $05, $14, $40, $00, $44
+    !byte $01, $05, $01, $05, $15, $41, $01, $45
+    !byte $11, $01, $00, $40, $10, $04, $11, $00
+    !byte $01, $41, $01, $01, $01, $11, $05, $01
+    !byte $fd, $a9, $a9, $56, $de, $9a, $9a, $65
+    !byte $ed, $a9, $a9, $55, $5d, $59, $59, $55
+    !byte $f4, $a4, $a4, $54, $40, $40, $40, $40
+    !byte $00, $55, $00, $00, $00, $00, $00, $55
+    !byte $00, $00, $50, $04, $10, $00, $01, $00
+    !byte $01, $01, $05, $01, $01, $01, $41, $51
+    !byte $e5, $a5, $a5, $55, $d7, $96, $96, $55
+    !byte $74, $64, $64, $54, $40, $40, $40, $40
+    !byte $00, $00, $00, $01, $03, $06, $0e, $15
+    !byte $ff, $01, $00, $00, $10, $01, $00, $44
+    !byte $ff, $00, $04, $01, $10, $00, $40, $40
+    !byte $ff, $00, $00, $00, $01, $00, $40, $00
+    !byte $ff, $a9, $a9, $55, $9a, $9a, $9a, $55
+    !byte $40, $00, $00, $00, $40, $44, $10, $00
+    !byte $00, $00, $00, $00, $00, $00, $00, $00
+    !byte $00, $00, $00, $01, $03, $05, $0d, $15
+    !byte $39, $69, $e9, $55, $9a, $9a, $9a, $55
+    !byte $00, $00, $00, $00, $01, $00, $40, $00
+    !byte $00, $00, $04, $01, $d3, $c3, $c3, $c3
+    !byte $00, $00, $00, $00, $03, $03, $4c, $0c
+    !byte $04, $00, $00, $00, $c3, $c3, $37, $33
+    !byte $00, $00, $04, $01, $1c, $0c, $4c, $4c
+    !byte $00, $00, $00, $00, $03, $03, $03, $43
+    !byte $00, $00, $04, $01, $33, $33, $73, $73
+    !byte $00, $00, $00, $00, $31, $30, $30, $70
+    !byte $00, $00, $04, $01, $df, $cf, $cc, $cc
+    !byte $00, $00, $00, $00, $c1, $c0, $30, $70
+    !byte $04, $00, $00, $00, $01, $00, $04, $00
+    !byte $05, $01, $41, $01, $01, $11, $11, $01
+    !byte $00, $00, $04, $01, $10, $00, $40, $40
+    !byte $c7, $c7, $c7, $c7, $ff, $ff, $14, $00
+    !byte $0c, $0c, $0c, $0c, $cd, $cc, $c7, $c3
+    !byte $37, $33, $33, $33, $33, $33, $c7, $c3
+    !byte $3c, $3d, $cc, $cc, $1c, $0d, $0c, $4c
+    !byte $fc, $fc, $fc, $fd, $33, $33, $73, $73
+    !byte $33, $33, $3c, $3d, $34, $34, $71, $74
+    !byte $cf, $cf, $cc, $cd, $dc, $cc, $cf, $cf
+    !byte $c4, $c0, $30, $30, $31, $30, $c4, $c0
+    !byte $04, $00, $01, $40, $00, $00, $41, $00
+    !byte $41, $01, $01, $01, $11, $01, $41, $11
+    !byte $10, $04, $00, $04, $00, $04, $10, $00
+    !byte $01, $01, $05, $05, $01, $01, $41, $01
+    !byte $fd, $a9, $a9, $55, $dd, $99, $99, $55
+    !byte $a9, $a9, $55, $55, $ff, $ff, $ff, $ff
+    !byte $a5, $a5, $55, $55, $ff, $ff, $c3, $c3
+    !byte $55, $55, $40, $7c, $40, $40, $55, $7f
+    !byte $55, $55, $40, $4f, $40, $40, $55, $40
+    !byte $55, $55, $07, $c7, $07, $07, $55, $04
+    !byte $55, $55, $ff, $ff, $ff, $ff, $55, $00
+    !byte $5d, $59, $05, $85, $0f, $0a, $56, $05
+    !byte $00, $00, $00, $00, $01, $00, $40, $ff
+    !byte $00, $00, $04, $01, $10, $00, $40, $ff
+    !byte $04, $00, $00, $00, $01, $00, $04, $ff
+    !byte $c3, $c3, $c3, $00, $10, $01, $00, $aa
+    !byte $0c, $0c, $0c, $00, $01, $00, $40, $aa
+    !byte $03, $03, $03, $00, $01, $00, $00, $aa
+    !byte $04, $04, $04, $01, $10, $00, $40, $ff
+    !byte $00, $01, $00, $00, $10, $01, $10, $f7
+    !byte $c0, $c0, $c0, $00, $01, $00, $00, $aa
+    !byte $00, $00, $01, $10, $00, $00, $40, $10
+    !byte $00, $01, $00, $00, $00, $40, $10, $00
+    !byte $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    !byte $be, $be, $be, $be, $be, $be, $be, $be
+    !byte $7f, $7f, $7f, $55, $7f, $7f, $7f, $7f
+    !byte $4f, $40, $40, $55, $40, $4f, $40, $40
+    !byte $c4, $04, $04, $55, $04, $c4, $04, $04
+    !byte $fc, $00, $00, $55, $00, $fc, $00, $00
+    !byte $c9, $09, $09, $55, $0a, $ca, $0a, $05
+    !byte $a5, $a5, $a5, $55, $96, $96, $96, $55
+    !byte $14, $30, $0c, $03, $00, $01, $01, $40
+    !byte $01, $01, $01, $11, $c1, $31, $41, $11
+    !byte $00, $14, $10, $41, $00, $10, $01, $05
+    !byte $01, $15, $11, $41, $01, $11, $01, $05
+    !byte $ff, $ff, $d7, $d7, $d7, $d7, $d7, $d7
+    !byte $55, $40, $7c, $40, $40, $55, $55, $55
+    !byte $55, $40, $4f, $40, $40, $55, $55, $55
+    !byte $55, $04, $c4, $04, $04, $55, $55, $55
+    !byte $55, $00, $fc, $00, $00, $55, $55, $55
+    !byte $5d, $09, $89, $05, $0f, $5a, $5a, $55
+    !byte $04, $40, $00, $00, $40, $00, $40, $00
+    !byte $05, $41, $01, $01, $41, $01, $41, $01
+    !byte $01, $41, $01, $01, $01, $01, $01, $01
+    !byte $d7, $d7, $d7, $d7, $d7, $d7, $d7, $d7
+    !byte $7d, $69, $69, $55, $5f, $5a, $5a, $55
+    !byte $55, $55, $41, $10, $40, $10, $00, $01
+    !byte $55, $55, $00, $10, $01, $10, $00, $41
+    !byte $55, $55, $00, $14, $10, $00, $40, $00
+    !byte $55, $55, $10, $00, $01, $14, $04, $05
+    !byte $55, $55, $00, $00, $00, $00, $04, $04
+    !byte $55, $55, $00, $10, $00, $01, $10, $00
+    !byte $55, $55, $04, $10, $00, $00, $40, $01
+    !byte $55, $55, $00, $40, $00, $40, $00, $01
+    !byte $55, $55, $00, $00, $10, $01, $40, $00
+    !byte $55, $55, $00, $00, $04, $01, $11, $00
+    !byte $55, $55, $01, $00, $15, $00, $00, $00
+    !byte $55, $55, $00, $04, $00, $00, $00, $01
+    !byte $55, $55, $04, $01, $00, $00, $10, $00
+    !byte $55, $55, $04, $04, $00, $10, $04, $00
+    !byte $55, $55, $01, $04, $00, $50, $04, $01
+    !byte $55, $55, $00, $51, $05, $50, $00, $00
+    !byte $55, $55, $00, $00, $00, $00, $00, $00
+    !byte $55, $55, $00, $40, $04, $40, $10, $00
+    !byte $55, $55, $00, $00, $40, $01, $00, $40
+    !byte $55, $55, $14, $00, $00, $00, $00, $10
+    !byte $55, $55, $00, $04, $05, $00, $04, $04
+    !byte $55, $55, $04, $04, $40, $00, $00, $04
+    !byte $55, $55, $00, $41, $04, $04, $01, $00
+    !byte $55, $55, $00, $00, $04, $00, $10, $10
+    !byte $55, $55, $10, $04, $00, $40, $01, $00
+    !byte $04, $04, $00, $00, $00, $04, $04, $00
+    !byte $00, $04, $04, $40, $10, $00, $00, $00
+    !byte $04, $01, $41, $10, $40, $10, $00, $01
+    !byte $00, $40, $01, $00, $44, $04, $01, $04
+    !byte $00, $00, $14, $40, $00, $00, $44, $00
+    !byte $00, $00, $10, $00, $01, $14, $04, $05
+    !byte $00, $00, $00, $04, $10, $00, $00, $04
+    !byte $00, $10, $00, $00, $00, $00, $04, $04
+    !byte $00, $04, $41, $04, $01, $00, $41, $00
+    !byte $10, $00, $14, $00, $01, $00, $00, $11
+    !byte $05, $00, $14, $00, $01, $00, $00, $11
+    !byte $04, $00, $00, $40, $00, $00, $00, $04
+    !byte $01, $00, $40, $00, $00, $10, $01, $00
+    !byte $10, $10, $14, $00, $00, $00, $41, $00
+    !byte $00, $10, $10, $00, $00, $00, $10, $04
+    !byte $40, $01, $00, $00, $04, $01, $11, $00
+    !byte $00, $04, $00, $00, $00, $05, $00, $00
+    !byte $00, $00, $04, $01, $00, $00, $10, $00
+    !byte $40, $40, $14, $40, $14, $00, $10, $10
+    !byte $40, $40, $04, $00, $40, $04, $00, $40
+    !byte $00, $10, $00, $00, $00, $04, $00, $01
+    !byte $00, $10, $01, $04, $00, $50, $04, $01
+    !byte $10, $01, $04, $00, $00, $40, $00, $00
+    !byte $54, $00, $10, $44, $00, $50, $10, $00
+    !byte $00, $10, $10, $40, $40, $00, $40, $00
+    !byte $00, $10, $00, $40, $04, $40, $10, $00
+    !byte $04, $01, $00, $00, $00, $00, $01, $41
+    !byte $04, $01, $00, $00, $40, $01, $00, $40
+    !byte $04, $50, $40, $40, $50, $00, $00, $40
+    !byte $04, $50, $00, $00, $14, $01, $00, $40
+    !byte $00, $00, $00, $04, $05, $00, $04, $04
+    !byte $00, $01, $00, $50, $00, $00, $00, $00
+    !byte $40, $01, $00, $00, $44, $00, $00, $04
+    !byte $00, $00, $00, $41, $04, $04, $01, $00
+    !byte $00, $00, $10, $04, $00, $40, $01, $00
+    !byte $00, $00, $00, $00, $01, $00, $05, $41
+    !byte $10, $00, $00, $04, $11, $40, $10, $00
+    !byte $11, $01, $01, $05, $11, $41, $11, $01
+    !byte $fd, $a9, $a5, $55, $df, $99, $9a, $55
+    !byte $fd, $a9, $a5, $95, $ef, $a9, $9a, $59
+    !byte $00, $3f, $00, $10, $00, $00, $01, $00
+    !byte $01, $f1, $01, $05, $01, $01, $15, $01
+    !byte $44, $41, $10, $40, $10, $44, $41, $00
+    !byte $15, $01, $01, $05, $01, $01, $01, $01
+    !byte $a9, $a9, $a9, $55, $99, $99, $99, $55
+    !byte $fd, $a9, $a9, $55, $aa, $a9, $aa, $a0
+    !byte $fd, $a9, $a9, $55, $6a, $69, $6a, $0a
+    !byte $fd, $a9, $a9, $55, $aa, $aa, $aa, $aa
+    !byte $fd, $a9, $a9, $55, $5f, $5a, $5a, $55
+    !byte $f6, $a6, $a5, $55, $d7, $96, $96, $55
+    !byte $fd, $a9, $a9, $95, $6f, $6a, $5a, $59
+    !byte $11, $00, $00, $00, $00, $30, $0c, $0d
+    !byte $11, $01, $01, $01, $41, $01, $01, $11
+    !byte $14, $00, $00, $04, $00, $00, $01, $00
+    !byte $aa, $9a, $aa, $ae, $aa, $a9, $aa, $55
+    !byte $a0, $9a, $aa, $ab, $aa, $a9, $aa, $55
+    !byte $0a, $5a, $6a, $6e, $6a, $69, $6a, $55
+    !byte $aa, $9a, $aa, $aa, $aa, $aa, $aa, $55
+    !byte $7d, $69, $69, $55, $5f, $55, $55, $55
+    !byte $7e, $6a, $69, $55, $5d, $59, $59, $55
+    !byte $13, $03, $00, $00, $41, $00, $00, $10
+    !byte $01, $05, $c1, $c1, $35, $31, $01, $01
+    !byte $00, $00, $40, $00, $40, $01, $00, $50
+    !byte $01, $01, $41, $01, $41, $01, $01, $51
+    !byte $55, $04, $00, $00, $14, $01, $04, $10
+    !byte $55, $41, $00, $00, $14, $40, $10, $14
+    !byte $55, $00, $00, $40, $00, $10, $00, $00
+    !byte $55, $04, $10, $00, $00, $00, $10, $10
+    !byte $55, $04, $00, $02, $16, $09, $08, $24
+    !byte $aa, $fa, $fa, $aa, $aa, $aa, $aa, $aa
+    !byte $1d, $19, $15, $15, $01, $01, $01, $01
+    !byte $00, $00, $10, $54, $00, $00, $00, $00
+    !byte $01, $01, $01, $11, $11, $01, $01, $11
+    !byte $00, $11, $00, $00, $10, $00, $01, $01
+    !byte $01, $11, $01, $01, $11, $01, $01, $01
+    !byte $10, $00, $00, $40, $00, $04, $11, $10
+    !byte $00, $04, $10, $00, $c0, $c0, $d0, $d0
+    !byte $44, $04, $00, $04, $1f, $0f, $34, $34
+    !byte $00, $04, $50, $00, $0c, $0c, $dc, $dc
+    !byte $10, $00, $00, $40, $33, $33, $33, $33
+    !byte $44, $04, $00, $02, $fe, $f9, $09, $21
+    !byte $24, $84, $84, $44, $04, $04, $05, $14
+    !byte $00, $00, $00, $10, $10, $00, $00, $10
+    !byte $00, $04, $04, $00, $04, $00, $00, $00
+    !byte $01, $01, $01, $15, $41, $01, $11, $01
+    !byte $10, $14, $14, $40, $00, $00, $10, $10
+    !byte $d0, $c0, $c0, $c0, $c0, $c0, $ff, $ff
+    !byte $30, $30, $30, $70, $30, $30, $0f, $0f
+    !byte $dc, $cc, $cc, $cc, $c3, $d3, $03, $03
+    !byte $33, $33, $33, $72, $c2, $db, $cb, $e7
+    !byte $e1, $b1, $81, $41, $41, $41, $7d, $7d
+    !byte $04, $44, $04, $04, $40, $40, $40, $40
+    !byte $00, $50, $01, $04, $00, $00, $40, $00
+    !byte $11, $11, $45, $01, $01, $01, $05, $01
+    !byte $04, $40, $40, $50, $14, $00, $00, $00
+    !byte $44, $04, $00, $00, $14, $01, $05, $f7
+    !byte $08, $08, $18, $00, $00, $40, $10, $ff
+    !byte $00, $04, $10, $00, $00, $00, $10, $ff
+    !byte $02, $42, $02, $02, $16, $49, $19, $ed
+    !byte $64, $84, $84, $04, $14, $05, $04, $f7
+    !byte $74, $74, $74, $44, $40, $40, $40, $40
+    !byte $00, $00, $00, $01, $03, $05, $0c, $1f
+    !byte $ff, $a9, $a9, $55, $9a, $55, $55, $55
+    !byte $ff, $a9, $a5, $55, $9a, $99, $9a, $55
+    !byte $10, $10, $44, $00, $00, $01, $04, $00
+    !byte $00, $01, $10, $00, $04, $41, $00, $00
+    !byte $01, $01, $01, $45, $11, $01, $41, $01
+    !byte $40, $00, $44, $00, $00, $01, $41, $01
+    !byte $41, $01, $45, $01, $01, $01, $41, $01
+    !byte $30, $0c, $07, $03, $00, $00, $00, $00
+    !byte $01, $01, $11, $01, $c5, $71, $01, $01
+    !byte $a9, $a9, $a9, $56, $9a, $99, $99, $65
+    !byte $00, $00, $00, $00, $45, $00, $00, $00
+    !byte $01, $01, $01, $01, $05, $01, $01, $41
+    !byte $00, $41, $11, $44, $04, $00, $04, $00
+    !byte $05, $05, $01, $11, $01, $41, $01, $01
+    !byte $39, $69, $e5, $55, $9a, $99, $9a, $55
+    !byte $40, $00, $00, $40, $00, $00, $40, $00
+    !byte $41, $01, $01, $41, $01, $01, $41, $01
+    !byte $04, $10, $00, $04, $00, $10, $00, $15
+    !byte $01, $41, $11, $45, $05, $01, $05, $01
+    !byte $a0, $9a, $aa, $ab, $aa, $a9, $aa, $aa
+    !byte $11, $00, $05, $01, $50, $00, $04, $00
+    !byte $01, $05, $01, $11, $11, $05, $01, $01
 area_panel_bottom_colour:
-    !byte $08, $08, $08, $08, $08, $08, $08, $08, $0a, $0a, $08, $08, $08, $0f, $0f, $08
-    !byte $08, $08, $08, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $08, $0d, $0d, $0d
-    !byte $08, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d
-    !byte $0d, $0d, $0d, $08, $08, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $08, $08, $08
+    !byte $08, $08, $0a, $0a, $0a, $08, $0a, $0a, $08, $08, $0f, $08, $0f, $08, $08, $08
+    !byte $08, $08, $0a, $0a, $0a, $08, $08, $08, $0a, $0a, $08, $08, $08, $08, $08, $08
+    !byte $08, $08, $08, $08, $09, $09, $09, $09, $09, $09, $09, $09, $09, $08, $08, $08
+    !byte $09, $09, $09, $09, $09, $09, $09, $09, $08, $08, $08, $08, $0a, $08, $08, $08
+    !byte $08, $08, $08, $0a, $08, $08, $08, $09, $09, $09, $08, $08, $09, $08, $08, $08
+    !byte $0f, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
+    !byte $0a, $08, $08, $08, $08, $0a, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
     !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
     !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $08, $08, $08, $08, $08, $08, $08, $08, $0a, $08, $08, $08, $0d, $0d, $0a, $0d
-    !byte $0d, $0d, $0d, $0d, $0d, $0a, $0d, $0d, $0d, $0a, $0d, $0d, $0d, $0d, $0d, $0d
-    !byte $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0a
-    !byte $0a, $0a, $0a, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
     !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
-    !byte $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0a, $0d, $0d, $0d, $0d
-    !byte $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d, $0d
-    !byte $08, $08, $08, $08, $08, $08, $0d, $08, $08, $08
+    !byte $08, $08, $08, $08, $08, $0a, $0a, $0e, $0e, $08, $08, $08, $0a, $0a, $0a, $0a
+    !byte $0a, $0a, $08, $08, $08, $0f, $08, $0f, $08, $0a, $0a, $08, $08, $08, $08, $08
+    !byte $08, $08, $08, $08, $0f, $0a, $08, $08, $08, $08, $08, $0a, $0a, $0a, $0a, $0a
+    !byte $08, $08, $08, $08, $08, $0a, $0a, $0a, $0a, $0a, $08, $08, $08, $08, $08, $08
+    !byte $08, $08, $08, $0a, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
+    !byte $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
 gfx_P1:
-    !byte $40, $41, $42, $43, $43, $42, $44, $43, $43, $42, $42, $43, $40, $41, $42, $43
-    !byte $43, $42, $44, $43, $43, $42, $44, $43, $43, $42, $42, $43, $43, $42, $45, $46
-    !byte $43, $42, $42, $43, $43, $42, $44, $43, $42, $47, $43, $42, $42, $43, $43, $48
-    !byte $42, $43, $43, $42, $42, $47, $43, $42, $42, $43, $43, $48, $42, $43, $43, $48
-    !byte $42, $43, $43, $42, $42, $43, $45, $49, $42, $43, $43, $42, $42, $43, $43, $48
-    !byte $43, $42, $4a, $4a, $4b, $4c, $4d, $4a, $4a, $4a, $4e, $4a, $4a, $4a, $4f, $50
-    !byte $4a, $51, $4a, $52, $53, $50, $4a, $54, $4a, $4d, $fe, $04, $4a, $55, $49, $fe
-    !byte $05, $4a, $4d, $42, $43, $42, $43, $fe, $04, $4a, $56, $57, $58, $fe, $05, $4a
-    !byte $59, $fe, $04, $4a, $5a, $5b, $fe, $06, $4a, $52, $5c, $5d, $45, $46, $52, $5e
-    !byte $4a, $4a, $4a, $5f, $43, $42, $43, $42, $60, $60, $61, $62, $63, $64, $65, $60
-    !byte $50, $66, $65, $67, $fe, $04, $60, $68, $69, $60, $67, $6a, $64, $60, $6b, $60
-    !byte $60, $6c, $60, $6d, $6e, $60, $60, $6f, $60, $60, $62, $44, $43, $42, $43, $70
-    !byte $71, $72, $73, $74, $75, $76, $77, $4a, $78, $79, $7a, $7b, $7c, $7d, $7e, $7f
-    !byte $80, $81, $82, $74, $75, $83, $84, $85, $86, $87, $80, $88, $89, $8a, $8b, $8c
-    !byte $8d, $7b, $8e, $43, $48, $43, $42, $fe, $08, $8f, $45, $46, $fe, $08, $8f, $90
-    !byte $8f, $8f, $8f, $91, $fe, $07, $8f, $92, $fe, $05, $8f, $42, $43, $42, $43, $4a
-    !byte $93, $94, $95, $96, $4a, $4a, $4a, $97, $46, $4a, $4a, $4a, $59, $56, $98, $93
-    !byte $99, $9a, $4d, $4a, $9b, $9c, $4a, $9d, $fe, $0b, $4a, $43, $42, $40, $41, $9e
-    !byte $4b, $4a, $4a, $4b, $4a, $9f, $4a, $45, $46, $4d, $4a, $4f, $a0, $a1, $4a, $a2
-    !byte $98, $a3, $fe, $04, $4a, $9d, $a0, $50, $5d, $5d, $4a, $4a, $a4, $95, $4a, $95
-    !byte $a5, $4a, $42, $43, $42, $47, $4a, $4a, $59, $a6, $4a, $4a, $4a, $a7, $45, $46
-    !byte $57, $fe, $04, $4a, $a8, $98, $4d, $fe, $05, $4a, $5a, $a9, $5a, $5d, $4f, $4a
-    !byte $a2, $4a, $5e, $4a, $4a, $aa, $ab, $43, $42, $43, $42, $4a, $ac, $59, $4a, $4a
-    !byte $4a, $52, $4a, $45, $46, $ad, $4a, $93, $4a, $57, $4a, $94, $4a, $6a, $64, $4a
-    !byte $ab, $93, $ae, $af, $4a, $4a, $4a, $b0, $a2, $4a, $b1, $b2, $a8, $4a, $56, $44
-    !byte $43, $00, $01, $02, $02, $03, $04, $02, $05, $06, $07, $08, $09, $02, $0a, $02
-    !byte $02, $0b, $0c, $02, $0c, $0d, $0e, $fe, $04, $02, $0f, $10, $fe, $09, $02, $11
-    !byte $01, $12, $01, $00, $fe, $04, $13, $14, $15, $16, $15, $17, $09, $02, $02, $18
-    !byte $19, $1a, $18, $13, $18, $fe, $05, $13, $1b, $02, $1c, $13, $13, $13, $18, $13
-    !byte $15, $15, $1d, $1e, $1f, $00, $01, $00, $01, $21, $22, $23, $24, $25, $26, $27
-    !byte $26, $28, $29, $02, $02, $2a, $2b, $2c, $2d, $26, $2e, $2f, $30, $31, $26, $26
-    !byte $32, $33, $34, $35, $36, $37, $38, $26, $39, $3a, $3b, $3c, $26, $01, $00, $01
-    !byte $00, $fe, $08, $3d, $3e, $3d, $3f, $02, $fe, $0c, $3d, $08, $09, $fe, $05, $3d
-    !byte $40, $fe, $04, $3d, $00, $01, $00, $01, $02, $0b, $41, $02, $42, $fe, $04, $02
-    !byte $11, $02, $02, $02, $43, $02, $11, $02, $44, $02, $02, $45, $46, $47, $48, $08
-    !byte $09, $02, $02, $02, $49, $4a, $4b, $4c, $41, $41, $02, $01, $00, $4d, $4e, $4f
-    !byte $50, $51, $52, $53, $54, $02, $02, $02, $55, $02, $02, $02, $56, $02, $41, $57
-    !byte $02, $02, $58, $59, $02, $43, $02, $08, $09, $5a, $5b, $5c, $5d, $02, $5e, $5f
-    !byte $60, $61, $1c, $00, $01, $00, $62, $56, $63, $64, $65, $02, $02, $46, $fe, $05
-    !byte $02, $0c, $02, $02, $02, $33, $02, $44, $66, $67, $02, $02, $02, $08, $68, $02
-    !byte $02, $69, $0b, $02, $02, $6a, $6b, $02, $02, $01, $00, $01, $00, $6c, $6d, $6e
-    !byte $65, $6f, $70, $13, $13, $1b, $6f, $13, $71, $72, $73, $fe, $05, $13, $74, $13
-    !byte $13, $13, $15, $17, $75, $76, $13, $77, $72, $fe, $06, $13, $00, $01, $00, $01
-    !byte $30, $78, $79, $65, $7a, $7b, $26, $7c, $26, $7d, $7e, $26, $26, $39, $7f, $22
-    !byte $26, $80, $81, $82, $83, $84, $85, $26, $86, $87, $88, $89, $26, $8a, $8b, $26
-    !byte $26, $8c, $8d, $8e, $01, $00, $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90
-    !byte $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90
-    !byte $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90, $8f, $90, $91, $92
-    !byte $91, $92, $91, $92, $91, $92, $91, $92, $91, $92, $91, $92, $91, $92, $91, $92
-    !byte $91, $92, $91, $92, $91, $92, $91, $92, $91, $92, $91, $92, $91, $92, $91, $92
-    !byte $91, $92, $91, $92, $91, $92
+    !byte $40, $41, $42, $43, $43, $42, $42, $42, $43, $43, $44, $45, $42, $42, $42, $46
+    !byte $47, $48, $49, $47, $4a, $fe, $07, $42, $4b, $42, $42, $42, $4c, $4c, $fe, $04
+    !byte $42, $79, $83, $4d, $b8, $42, $43, $43, $42, $42, $42, $8a, $63, $4e, $4f, $43
+    !byte $42, $43, $50, $51, $52, $53, $54, $55, $42, $4c, $4c, $42, $43, $42, $43, $4b
+    !byte $fe, $06, $42, $43, $42, $4b, $56, $7a, $ad, $96, $4b, $4c, $fe, $04, $42, $44
+    !byte $45, $4f, $57, $42, $43, $42, $50, $58, $59, $5a, $5b, $55, $42, $43, $42, $42
+    !byte $42, $ef, $42, $42, $43, $42, $4b, $fe, $06, $42, $ea, $5c, $a8, $c0, $fe, $05
+    !byte $42, $43, $4e, $4f, $43, $42, $42, $4c, $42, $50, $58, $59, $5a, $59, $55, $4b
+    !byte $fe, $04, $42, $5d, $5e, $fe, $05, $42, $43, $4b, $42, $42, $42, $5f, $a7, $60
+    !byte $7a, $fe, $18, $61, $62, $63, $64, $fe, $09, $42, $be, $65, $66, $67, $fe, $04
+    !byte $68, $69, $6a, $6b, $6c, $6d, $6e, $69, $68, $68, $6f, $68, $68, $68, $6f, $fe
+    !byte $06, $68, $78, $70, $5d, $5e, $43, $43, $42, $4b, $42, $4b, $42, $4b, $a8, $65
+    !byte $71, $7b, $42, $42, $42, $4c, $77, $72, $73, $74, $75, $76, $77, $42, $42, $4c
+    !byte $fe, $04, $42, $4c, $42, $4c, $42, $42, $4c, $4b, $78, $62, $63, $64, $42, $42
+    !byte $43, $42, $43, $42, $4b, $79, $7a, $95, $7b, $42, $43, $42, $42, $76, $7c, $7d
+    !byte $7e, $7f, $7f, $7f, $42, $42, $42, $4c, $42, $42, $42, $4c, $fe, $06, $42, $80
+    !byte $78, $70, $5d, $5e, $42, $42, $42, $43, $4b, $42, $a0, $81, $82, $83, $43, $42
+    !byte $4c, $4c, $43, $43, $42, $43, $4b, $43, $4b, $42, $42, $4c, $fe, $04, $42, $4c
+    !byte $42, $4b, $43, $43, $4b, $42, $42, $80, $78, $62, $63, $64, $50, $47, $84, $49
+    !byte $85, $86, $87, $82, $83, $4c, $42, $42, $43, $4b, $42, $42, $42, $43, $42, $4b
+    !byte $42, $4c, $42, $43, $43, $42, $4c, $42, $42, $42, $4b, $4c, $fe, $04, $42, $80
+    !byte $78, $70, $5d, $5e, $51, $52, $53, $54, $a0, $b1, $88, $89, $42, $4b, $43, $4c
+    !byte $4c, $42, $4b, $fe, $04, $42, $4b, $42, $42, $43, $42, $42, $42, $4b, $42, $42
+    !byte $8a, $42, $42, $42, $43, $43, $42, $80, $78, $62, $8b, $58, $59, $5a, $5b, $8c
+    !byte $8d, $00, $01, $02, $03, $fe, $05, $02, $04, $04, $02, $02, $05, $fe, $07, $02
+    !byte $03, $06, $18, $04, $03, $04, $02, $02, $04, $02, $07, $08, $09, $0a, $0b, $0c
+    !byte $0d, $0e, $0f, $10, $11, $02, $03, $02, $02, $02, $05, $fe, $05, $02, $04, $fe
+    !byte $05, $02, $03, $02, $12, $13, $14, $fe, $0e, $15, $16, $17, $10, $11, $02, $02
+    !byte $04, $02, $02, $04, $05, $02, $04, $04, $fe, $04, $02, $04, $03, $02, $02, $06
+    !byte $18, $19, $1a, $1b, $1c, $1b, $1b, $1d, $1c, $1c, $1d, $1d, $1b, $1d, $1e, $1e
+    !byte $1e, $16, $f0, $1f, $e9, $02, $04, $fe, $08, $02, $05, $02, $02, $05, $02, $02
+    !byte $05, $06, $13, $14, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2a, $2b, $2c
+    !byte $2d, $02, $02, $02, $23, $f5, $85, $2e, $02, $02, $02, $04, $02, $03, $fe, $04
+    !byte $02, $04, $02, $02, $05, $04, $02, $06, $18, $19, $1a, $22, $04, $2f, $30, $31
+    !byte $32, $33, $28, $34, $35, $36, $37, $23, $05, $02, $05, $38, $39, $3a, $3b, $02
+    !byte $3c, $3d, $3e, $3f, $40, $41, $42, $40, $43, $02, $03, $03, $02, $02, $12, $13
+    !byte $14, $1a, $22, $05, $03, $44, $45, $46, $47, $48, $44, $49, $4a, $4b, $4c, $45
+    !byte $03, $02, $05, $4d, $aa, $4e, $3b, $02, $3c, $4f, $50, $51, $52, $53, $54, $52
+    !byte $55, $05, $02, $02, $02, $06, $56, $19, $1a, $22, $fe, $04, $02, $04, $02, $04
+    !byte $02, $02, $02, $04, $02, $02, $02, $05, $03, $02, $57, $58, $59, $5a, $02, $3c
+    !byte $5b, $50, $5c, $5d, $5e, $5f, $5d, $60, $fe, $04, $02, $13, $14, $21, $22, $02
+    !byte $03, $fe, $05, $02, $04, $02, $02, $02, $05, $05, $04, $02, $05, $03, $05, $61
+    !byte $62, $59, $63, $02, $3c, $64, $50, $65, $fe, $04, $02, $04, $02, $02, $04, $02
+    !byte $19, $21, $22, $02, $02, $03, $fe, $05, $02, $05, $02, $02, $02, $04, $02, $02
+    !byte $05, $02, $02, $02, $61, $63, $6a, $71, $66, $67, $76, $68, $69, $6e, $6a, $6b
+    !byte $76, $6c, $6d, $6a, $6e, $76, $6f, $70, $71, $72, $73, $73, $74, $74, $75, $76
+    !byte $77, $77, $78, $78, $79, $79, $76, $7a, $7b, $7c, $7d, $7e, $76, $76, $7f, $80
+    !byte $81, $82, $23, $83, $84, $85, $86, $87, $88, $89, $8a, $8b, $8c, $8d, $8e, $8f
+    !byte $90, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $9a, $9b, $9c, $9d, $9e
+    !byte $9f, $a0, $d1, $a1, $a2, $a2
 gfx_P2:
-    !byte $43, $42, $42, $43, $43, $42, $42, $43, $40, $41, $42, $43, $43, $42, $42, $43
-    !byte $43, $42, $42, $43, $40, $41, $42, $43, $43, $42, $44, $43, $43, $42, $44, $43
-    !byte $43, $42, $42, $43, $43, $42, $42, $43, $42, $43, $43, $42, $42, $43, $43, $42
-    !byte $42, $47, $43, $42, $42, $43, $43, $42, $42, $43, $43, $42, $42, $47, $43, $42
-    !byte $42, $43, $43, $48, $42, $43, $43, $48, $42, $43, $43, $42, $42, $43, $43, $42
-    !byte $40, $41, $a8, $4a, $b3, $4a, $b4, $56, $fe, $07, $4a, $b5, $4a, $56, $4a, $4a
-    !byte $4a, $95, $4a, $4a, $a8, $a5, $a2, $94, $b6, $a1, $fe, $07, $4a, $ab, $42, $43
-    !byte $42, $47, $4d, $b7, $b8, $a1, $4a, $b9, $ba, $fe, $09, $4a, $a1, $4a, $4a, $4a
-    !byte $a1, $ba, $a8, $4a, $bb, $4a, $ab, $53, $4a, $4a, $bc, $4a, $bd, $a0, $4a, $4a
-    !byte $43, $42, $43, $42, $4a, $5d, $be, $bf, $6a, $64, $c0, $4a, $52, $4a, $4a, $c1
-    !byte $56, $ba, $fe, $04, $4a, $6a, $64, $fe, $07, $4a, $c2, $a1, $fe, $05, $4a, $4f
-    !byte $b4, $42, $43, $42, $43, $4a, $4a, $c3, $4a, $74, $75, $59, $4a, $4a, $4a, $bb
-    !byte $4a, $4a, $93, $4a, $4a, $4d, $c4, $74, $75, $4a, $4a, $4a, $4b, $5a, $c5, $a2
-    !byte $57, $c6, $4a, $59, $c7, $4a, $53, $4a, $4a, $43, $42, $43, $42, $b4, $4d, $fe
-    !byte $04, $4a, $95, $4a, $4a, $52, $a8, $a2, $c8, $4a, $95, $fe, $04, $4a, $98, $4a
-    !byte $4d, $4a, $4a, $b1, $4a, $c9, $4a, $4a, $a8, $4f, $ca, $4b, $4a, $4a, $4a, $44
-    !byte $43, $42, $43, $4a, $95, $4a, $4a, $4a, $5c, $5d, $cb, $a0, $4a, $4a, $cc, $ba
-    !byte $a5, $4a, $ab, $cd, $4a, $57, $ba, $4a, $4a, $ce, $4a, $4b, $4a, $4a, $4a, $cf
-    !byte $d0, $4a, $4a, $d1, $4a, $4a, $4a, $43, $48, $43, $42, $53, $fe, $06, $4a, $ba
-    !byte $4a, $52, $4a, $d2, $4a, $bb, $60, $60, $60, $68, $60, $60, $60, $68, $bb, $4a
-    !byte $93, $4a, $d3, $fe, $06, $4a, $9d, $56, $9b, $42, $43, $42, $43, $4a, $4f, $93
-    !byte $4a, $4a, $4a, $9d, $d4, $4f, $4a, $4a, $d5, $4a, $d6, $d7, $d8, $d9, $d9, $86
-    !byte $da, $db, $84, $5c, $4a, $4a, $5b, $4a, $4a, $4a, $dc, $4a, $dd, $9d, $a8, $bb
-    !byte $56, $43, $42, $43, $42, $4a, $de, $98, $98, $ba, $4a, $df, $4a, $4a, $e0, $b1
-    !byte $4a, $4a, $4a, $fe, $08, $8f, $53, $5e, $4a, $4a, $4a, $ba, $4a, $5e, $4a, $94
-    !byte $4a, $4a, $ce, $4a, $42, $43, $00, $01, $fe, $06, $02, $46, $1c, $02, $93, $94
-    !byte $02, $10, $02, $95, $96, $02, $02, $0a, $02, $02, $44, $02, $02, $0b, $97, $98
-    !byte $02, $99, $9a, $04, $9b, $4f, $02, $9c, $02, $01, $00, $01, $00, $02, $02, $02
-    !byte $9d, $41, $fe, $04, $02, $9e, $56, $0c, $02, $63, $9f, $fe, $05, $02, $6b, $02
-    !byte $02, $02, $4f, $a0, $02, $0f, $02, $a1, $1c, $fe, $05, $02, $00, $01, $00, $01
-    !byte $fe, $05, $02, $a2, $10, $02, $02, $02, $0c, $5c, $02, $67, $98, $10, $02, $02
-    !byte $a3, $02, $a4, $a4, $fe, $04, $02, $a5, $02, $5b, $a6, $a7, $02, $10, $02, $02
-    !byte $02, $01, $00, $4d, $4e, $fe, $04, $02, $5c, $fe, $04, $02, $9f, $63, $02, $02
-    !byte $42, $02, $02, $04, $02, $02, $0c, $02, $02, $0a, $a8, $a9, $aa, $fe, $04, $02
-    !byte $9c, $ab, $fe, $04, $02, $00, $01, $00, $62, $02, $02, $0c, $02, $02, $ac, $02
-    !byte $02, $ad, $02, $02, $02, $ae, $46, $02, $4a, $0f, $11, $02, $02, $42, $5c, $af
-    !byte $02, $b0, $b1, $b2, $02, $9f, $ae, $44, $42, $b3, $02, $0f, $02, $01, $00, $01
-    !byte $00, $47, $b4, $67, $1c, $02, $02, $b5, $b6, $b7, $61, $fe, $04, $02, $63, $b8
-    !byte $02, $41, $02, $b9, $02, $02, $61, $02, $02, $02, $ba, $02, $08, $09, $02, $02
-    !byte $bb, $02, $63, $61, $00, $01, $00, $01, $af, $02, $02, $02, $0a, $bc, $02, $bd
-    !byte $63, $be, $0f, $bf, $02, $46, $02, $46, $02, $46, $02, $02, $a4, $b8, $02, $47
-    !byte $67, $44, $02, $02, $08, $09, $42, $02, $02, $02, $47, $02, $01, $00, $4d, $4e
-    !byte $13, $1b, $c0, $13, $c1, $c2, $13, $13, $15, $13, $c3, $c4, $13, $72, $13, $13
-    !byte $18, $c5, $c6, $c7, $72, $13, $1b, $c8, $15, $c9, $ca, $13, $cb, $09, $13, $13
-    !byte $13, $cc, $13, $72, $00, $01, $00, $62, $cd, $39, $38, $7a, $ce, $cf, $d0, $d1
-    !byte $d2, $39, $24, $d3, $83, $25, $d4, $d5, $25, $26, $d6, $d7, $78, $39, $d8, $26
-    !byte $d9, $da, $3a, $db, $08, $09, $dc, $dd, $82, $d8, $de, $df, $01, $00, $01, $00
-    !byte $fe, $0b, $3d, $3e, $fe, $07, $3d, $e0, $3d, $3d, $3e, $3d, $3d, $e1, $e2, $3d
-    !byte $17, $09, $fe, $06, $3d, $e3, $01, $00, $01, $fe, $04, $02, $4f, $e4, $02, $02
-    !byte $02, $04, $a4, $e5, $fe, $05, $02, $6b, $56, $9c, $02, $02, $02, $4a, $02, $02
-    !byte $9c, $02, $e6, $29, $e7, $e8, $e9, $02, $10, $02, $01, $12
+    !byte $8e, $8f, $90, $91, $92, $93, $94, $a5, $b2, $9c, $95, $96, $97, $bf, $98, $c5
+    !byte $99, $9a, $9b, $9c, $9d, $a1, $9e, $9f, $a0, $a1, $a2, $c0, $a3, $d7, $a4, $a5
+    !byte $a6, $a7, $a8, $a9, $aa, $ab, $ac, $c0, $ad, $8f, $ae, $af, $b0, $b1, $b2, $f5
+    !byte $b3, $b4, $95, $96, $b5, $b6, $b7, $b8, $b9, $ba, $76, $bb, $bc, $bd, $be, $bf
+    !byte $a0, $c0, $c1, $c0, $c2, $c3, $a4, $83, $c4, $c5, $a8, $a9, $c6, $ab, $ad, $c7
+    !byte $c8, $a1, $42, $42, $43, $c9, $42, $c9, $fe, $05, $42, $4c, $42, $42, $43, $42
+    !byte $42, $42, $43, $c9, $4c, $42, $42, $ca, $cb, $cc, $cc, $cb, $cd, $d9, $cb, $cb
+    !byte $42, $42, $43, $42, $ce, $cf, $c8, $a5, $fe, $07, $42, $43, $42, $42, $43, $fe
+    !byte $07, $42, $c9, $42, $42, $43, $42, $42, $d0, $d1, $d2, $d3, $d4, $d5, $d6, $d0
+    !byte $42, $42, $43, $4c, $ce, $d7, $a8, $d8, $4c, $46, $47, $84, $49, $85, $4a, $4c
+    !byte $42, $c9, $42, $4c, $42, $42, $c9, $50, $47, $84, $49, $47, $43, $42, $42, $42
+    !byte $d9, $da, $db, $dc, $dd, $de, $df, $e0, $42, $42, $c9, $43, $a0, $e1, $e2, $a1
+    !byte $42, $50, $51, $52, $53, $54, $55, $42, $c9, $42, $42, $42, $4c, $42, $42, $50
+    !byte $51, $52, $53, $54, $55, $42, $42, $42, $e3, $e4, $e5, $e6, $e4, $e7, $e8, $e3
+    !byte $4c, $42, $42, $4c, $e9, $e1, $ea, $ab, $42, $46, $58, $59, $5a, $5b, $55, $fe
+    !byte $07, $42, $4c, $50, $58, $59, $5a, $5b, $55, $c9, $4c, $4c, $42, $42, $64, $42
+    !byte $42, $43, $42, $42, $4c, $42, $4c, $c9, $eb, $ec, $ed, $ee, $42, $50, $58, $59
+    !byte $5a, $59, $55, $43, $42, $42, $c9, $42, $42, $42, $43, $4c, $58, $59, $5a, $59
+    !byte $55, $42, $4c, $4c, $42, $42, $5d, $ef, $fe, $08, $42, $f0, $f1, $f2, $f3, $fe
+    !byte $1a, $61, $62, $63, $64, $42, $c9, $42, $c9, $42, $c9, $42, $f4, $f5, $f6, $f7
+    !byte $fe, $06, $68, $f8, $fe, $06, $68, $f8, $fe, $06, $68, $f8, $fe, $05, $68, $78
+    !byte $70, $5d, $5e, $42, $42, $43, $42, $42, $42, $f9, $fa, $fb, $c0, $c9, $42, $42
+    !byte $4c, $42, $42, $43, $42, $43, $42, $c9, $42, $43, $fe, $07, $42, $43, $c9, $4c
+    !byte $43, $4c, $43, $80, $78, $62, $63, $64, $fe, $05, $42, $fc, $fd, $a3, $a4, $02
+    !byte $02, $02, $05, $a5, $fe, $04, $02, $05, $a5, $05, $02, $02, $02, $fe, $04, $05
+    !byte $fe, $04, $02, $a5, $02, $02, $04, $07, $08, $09, $ba, $a6, $02, $02, $02, $05
+    !byte $a7, $a8, $a9, $aa, $02, $05, $04, $fe, $05, $02, $05, $02, $02, $02, $04, $04
+    !byte $02, $04, $a5, $a5, $02, $ab, $ae, $ac, $ad, $ae, $af, $02, $02, $02, $07, $08
+    !byte $c5, $b0, $b1, $02, $02, $02, $b2, $b3, $b4, $aa, $a5, $a5, $05, $02, $a5, $a5
+    !byte $02, $a5, $04, $a5, $02, $04, $02, $02, $02, $a5, $02, $02, $02, $3c, $b5, $b6
+    !byte $b7, $b8, $b9, $02, $04, $02, $05, $a5, $08, $09, $ba, $a6, $a5, $02, $bb, $bc
+    !byte $bd, $be, $02, $02, $05, $02, $02, $02, $04, $bf, $c0, $c1, $bf, $bf, $c2, $c3
+    !byte $02, $04, $02, $02, $04, $3c, $0a, $0b, $0c, $c4, $65, $02, $04, $04, $02, $a5
+    !byte $07, $08, $c5, $b0, $05, $02, $c6, $c7, $c8, $c9, $02, $02, $04, $fe, $04, $02
+    !byte $ca, $cb, $cc, $cd, $ce, $cf, $d0, $04, $fe, $04, $02, $3c, $0a, $0b, $0c, $0d
+    !byte $65, $fe, $06, $02, $07, $08, $09, $02, $05, $d1, $63, $d2, $d3, $02, $05, $02
+    !byte $02, $a5, $04, $02, $d4, $d5, $d6, $d7, $d8, $d9, $da, $fe, $16, $15, $db, $dc
+    !byte $dd, $d3, $04, $fe, $04, $02, $05, $05, $de, $df, $e0, $e1, $e2, $e3, $e4, $1e
+    !byte $1e, $e5, $fe, $07, $1e, $e6, $fe, $04, $1e, $e5, $fe, $05, $1e, $e6, $e7, $dc
+    !byte $e8, $e9, $fe, $06, $02, $05, $02, $a5, $12, $13, $14, $1a, $22, $fe, $07, $02
+    !byte $a5, $02, $02, $05, $04, $02, $02, $04, $fe, $04, $02, $05, $02, $a5, $ea, $eb
+    !byte $ec, $ed, $02, $a5, $02, $02, $02, $05, $05, $02, $ee, $18, $19, $1a, $22, $02
+    !byte $02, $04, $02, $02, $05, $02, $02, $05, $a5, $02, $02, $05, $05, $02, $02, $a5
+    !byte $fe, $05, $02, $04, $ef, $f0, $f1, $f2, $fe, $05, $02, $04, $02, $a5, $13, $14
+    !byte $1a, $f3, $02, $3c, $ae, $ac, $ad, $ae, $04, $02, $02, $02, $a5, $02, $02, $05
+    !byte $04, $05, $fe, $06, $02, $04, $02, $f4, $f5, $f6, $f7, $02, $04, $02, $02, $05
+    !byte $04, $04, $05, $19, $1a, $f3, $02, $04, $3c, $0a, $f8, $0c, $0d, $65, $04, $02
+    !byte $02, $02, $a5, $02, $05, $02, $05, $fe, $08, $02, $f9, $fa
 area_top_charset_lo:
     !byte <area_street_top_charset, <area_panel_top_charset
 area_top_charset_hi:

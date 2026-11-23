@@ -40,7 +40,8 @@ script_step:
         rts
 
 ; Script 1 starts on U04 at x 80: into the panel house, up the
-; three ladders, out at the top into the second floor.
+; first flight, along the landing, up the second flight to the
+; left, back right up the third flight into the screen above.
 ; Script 2 starts on U03: right along the street to U05 and a
 ; jump onto the low platform there.
 script_data:
@@ -48,14 +49,9 @@ script_data:
         !byte 10, J_RIGHT
         !byte 1, J_UP
         !byte 20, 0
-        !byte 175, J_RIGHT
-        !byte 60, J_UP
-        !byte 105, J_LEFT
-        !byte 1, J_LEFT | J_UP
-        !byte 23, J_LEFT
-        !byte 70, J_UP
-        !byte 167, J_RIGHT
-        !byte 120, J_UP
+        !byte 240, J_RIGHT
+        !byte 224, J_LEFT
+        !byte 104, J_RIGHT
 }
 !if SCRIPT = 2 {
         !byte 255, J_RIGHT
