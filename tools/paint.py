@@ -30,7 +30,7 @@ SPLIT_ROW = 13
 HALVES = {"top": (2, SPLIT_ROW - 1), "bottom": (SPLIT_ROW, 23)}
 LIMITS = {"top": 190, "bottom": 250}
 IMPORTANT = []
-IMPORTANT_WEIGHT = 25
+IMPORTANT_WEIGHT = 80
 CHAR0 = 64
 PLAY_TOP = 16
 
@@ -54,6 +54,60 @@ def make_variants(rnd, count, fn):
     for _ in range(count):
         out.append([[fn(x, y, rnd) for x in range(4)] for y in range(8)])
     return out
+
+
+NONE = 255
+DARKER = {WHITE: LGREY, LGREY: GREY, GREY: DGREY, DGREY: BLACK, BLACK: BLACK, GREEN: DGREY,
+          RED: BROWN, BROWN: BLACK, YELLOW: ORANGE, ORANGE: RED, PINK: RED, PURPLE: BLUE,
+          BLUE: BLACK, 3: BLUE, 13: GREEN, 14: BLUE}
+
+
+def layer():
+    """A transparent drawing layer for one object (NONE = nothing)."""
+    lay = c64.new_canvas(BLACK)
+    lay.paste(NONE, (0, 0, c64.W, c64.H))
+    return lay, ImageDraw.Draw(lay)
+
+
+def bbox_of(lay):
+    lp = lay.load()
+    xs = [x for y in range(c64.H) for x in range(c64.W) if lp[x, y] != NONE]
+    ys = [y for y in range(c64.H) for x in range(c64.W) if lp[x, y] != NONE]
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+
+def composite(base, lay, shadow=(0, 0), length=1, outline=True, floor=0, ground=None):
+    """Puts the object of lay onto base: first its shadow (the object's
+    shape moved by shadow, length steps, darkening what is below y floor),
+    then the object, then a black outline around it. ground (y0, y1, x0,
+    x1) adds a contact shadow band on the ground under the object."""
+    bp, lp = base.load(), lay.load()
+    mask = {(x, y) for y in range(c64.H) for x in range(c64.W) if lp[x, y] != NONE}
+    if not mask:
+        return
+    shaded = set()
+    dx, dy = shadow
+    if dx or dy:
+        for x, y in mask:
+            for k in range(1, length + 1):
+                sx, sy = x + dx * k, y + dy * k
+                if 0 <= sx < c64.W and 0 <= sy < c64.H and sy >= floor and (sx, sy) not in mask:
+                    shaded.add((sx, sy))
+    if ground:
+        y0, y1, x0, x1 = ground
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if 0 <= x < c64.W and (x, y) not in mask:
+                    shaded.add((x, y))
+    for x, y in shaded:
+        bp[x, y] = DARKER.get(bp[x, y], BLACK)
+    for x, y in mask:
+        bp[x, y] = lp[x, y]
+    if outline:
+        for x, y in mask:
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= nx < c64.W and 0 <= ny < c64.H and (nx, ny) not in mask:
+                    bp[nx, ny] = BLACK
 
 
 def tile_xy(col, row):
@@ -252,8 +306,9 @@ def paint_zsuk(d, x, rnd):
         d.arc((cx - 8, ground - 18, cx + 8, ground - 2), 180, 360, BLACK)
 
 
-def street_props(d, scr, rnd):
+def street_props(base, scr, rnd):
     for prop in scr["props"]:
+        lay, d = layer()
         name, x = prop[0], int(prop[1])
         if name == "wheel":
             street_wheel(d, x)
@@ -304,19 +359,33 @@ def street_props(d, scr, rnd):
             d.line((x + 12, 151, x + 12, 166), DGREY)
             d.line((x + 16, 151, x + 16, 166), DGREY)
             d.rectangle((x + 11, 166, x + 17, 167), GREY)
+        if name == "wheel":
+            composite(base, lay, outline=False)
+        else:
+            bbox = bbox_of(lay)
+            ground = None
+            if bbox and bbox[3] >= 170:
+                ground = (176, 178, bbox[0] + 1, bbox[2] + 6)
+            composite(base, lay, shadow=(1, 1), length=3, floor=104, ground=ground)
 
 
-def paint_street(d, scr, rnd):
+def paint_street(d, scr, rnd, base):
     street_sky(d)
     street_skyline(d, rnd)
     street_woods(d, rnd)
     street_verge_and_road(d, rnd)
-    street_props(d, scr, rnd)
-    street_building(d, scr, rnd)
+    street_props(base, scr, rnd)
+    lay, ld = layer()
+    street_building(ld, scr, rnd)
+    bbox = bbox_of(lay)
+    composite(base, lay, shadow=(1, 1), length=2, floor=104,
+              ground=(176, 179, bbox[0], bbox[2] + 8) if bbox else None)
     for r in range(11):
         for c in range(20):
             if at(scr, c, r) == "=":
-                street_slab(d, *tile_xy(c, r), rnd)
+                lay, ld = layer()
+                street_slab(ld, *tile_xy(c, r), rnd)
+                composite(base, lay, shadow=(0, 1), length=4)
 
 
 # ---------------------------------------------------------------- panel house
@@ -483,6 +552,8 @@ def panel_props(d, scr, rnd):
             spray(d, x, y, text, SPRAY_COLOURS.get(text, WHITE))
             IMPORTANT.append((x - 2, y - 2, x + width, y + 16))
         elif name == "mailboxes":
+            for i in range(1, 4):
+                d.line((x + i, 168 + i, x + 24 + i, 168 + i), BLACK)
             d.rectangle((x, 144, x + 23, 167), DGREY)
             for my in range(146, 166, 5):
                 for mx in range(x + 1, x + 23, 6):
@@ -497,13 +568,20 @@ def panel_props(d, scr, rnd):
             d.point((x, PLAY_TOP + 18), WHITE)
 
 
-def paint_panel(d, scr, rnd):
+def paint_panel(d, scr, rnd, base):
     panel_wall(d, rnd)
     panel_props(d, scr, rnd)
+    walls, wd = layer()
+    objects, od = layer()
     for r in range(11):
         for c in range(20):
-            if at(scr, c, r) != ".":
-                panel_tile(d, scr, c, r, rnd)
+            key = at(scr, c, r)
+            if key in ("#", "%"):
+                panel_tile(wd, scr, c, r, rnd)
+            elif key != ".":
+                panel_tile(od, scr, c, r, rnd)
+    composite(base, walls, outline=False)
+    composite(base, objects, shadow=(1, 1), length=4)
 
 
 THEMES = {"street": (paint_street, STREET_ROWS), "panel": (paint_panel, PANEL_ROWS)}
@@ -627,7 +705,7 @@ def main():
         painter, rows = THEMES[scr["area"]]
         img = c64.new_canvas(BLACK)
         IMPORTANT.clear()
-        painter(ImageDraw.Draw(img), scr, random.Random(1000 + n))
+        painter(ImageDraw.Draw(img), scr, random.Random(1000 + n), img)
         _, cells, _ = c64.fit(img, rows)
         cells_of[scr["id"]] = {k: v for k, v in cells.items() if 2 <= k[1] <= 23}
         weight_of[scr["id"]] = {k for k in cells if any(x0 <= k[0] * 4 + 3 and k[0] * 4 <= x1 and y0 <= k[1] * 8 + 7 and k[1] * 8 <= y1

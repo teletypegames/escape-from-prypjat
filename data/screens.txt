@@ -58,7 +58,6 @@ prop sign 140
 @screen P1 "LEPCSOHAZ" left=- right=- up=P2 down=-
 prop mailboxes 22
 prop graffiti 100 132 coj ziw
-prop graffiti 30 60 xxx
 prop bulb 70
 #..../..KK.........#
 #.../...LL.........#

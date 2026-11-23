@@ -38,6 +38,38 @@ def parse():
     return frames
 
 
+SHADOW_ROWS = 2
+
+
+def outlined(rows):
+    """Adds a black outline: every empty pixel beside the figure (left,
+    right, above, below) turns black."""
+    grid = [list(r) for r in rows]
+    h, w = len(grid), len(grid[0])
+    out = [list(r) for r in rows]
+    for y in range(h):
+        for x in range(w):
+            if grid[y][x] != ".":
+                continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and grid[ny][nx] != ".":
+                    out[y][x] = "k"
+                    break
+    return ["".join(r) for r in out]
+
+
+def shadow(rows):
+    """Two rows of ground shadow under the feet (below row 31)."""
+    feet = [x for x, ch in enumerate(rows[-1]) if ch != "."]
+    if not feet:
+        return ["." * 12] * SHADOW_ROWS
+    x0, x1 = max(0, min(feet) - 1), min(11, max(feet) + 1)
+    first = "".join("k" if x0 <= x <= x1 else "." for x in range(12))
+    second = "".join("k" if x0 + 2 <= x <= x1 - 2 else "." for x in range(12))
+    return [first, second]
+
+
 def skin_bits(rows):
     """The hires skin layer: 24 pixels a row."""
     out = []
@@ -70,19 +102,23 @@ def hires_bytes(bits_rows):
 
 
 def blocks(rows, flip):
-    """(upper, lower, skin) sprite bytes of a frame."""
+    """(upper, lower, skin) sprite bytes of a frame: outlined, with its
+    ground shadow in the lower sprite's spare rows."""
     if flip:
         rows = [r[::-1].translate(str.maketrans("ef", "fe")) for r in rows]
-    upper, lower = rows[:UPPER_ROWS], rows[UPPER_ROWS:]
+    rows = outlined(rows)
+    upper, lower = rows[:UPPER_ROWS], rows[UPPER_ROWS:] + shadow(rows)
     return mc_bytes(upper), mc_bytes(lower), hires_bytes(skin_bits(upper))
 
 
 def render(rows, who, flip=False):
-    """24x32 palette pixels (None = transparent) as the VIC-II shows them."""
+    """24x34 palette pixels (None = transparent) as the VIC-II shows them,
+    outline and ground shadow included."""
     if flip:
         rows = [r[::-1].translate(str.maketrans("ef", "fe")) for r in rows]
+    rows = outlined(rows) + shadow(outlined(rows))
     top, bottom = COLOURS[who]
-    out = [[None] * 24 for _ in range(32)]
+    out = [[None] * 24 for _ in range(len(rows))]
     for y, row in enumerate(rows):
         own = top if y < UPPER_ROWS else bottom
         for x, ch in enumerate(row):
@@ -101,7 +137,7 @@ def sheet(frames, path, scale=6):
     px = img.load()
     for n, key in enumerate(keys):
         grid = render(frames[key], key[0])
-        for y in range(32):
+        for y in range(len(grid)):
             for x in range(24):
                 if grid[y][x] is not None:
                     for dy in range(scale):

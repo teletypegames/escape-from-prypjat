@@ -69,11 +69,16 @@ both multicolours of every character row, so the sky is a dithered gradient.
 Each cell adds one colour of its own (0-7). The painter draws each screen in
 layers and then merges the rarest, most similar characters until an area fits
 (190 upper, 250 lower); props marked important (signs, the town sign) are kept.
+Objects (props, the building, the Zsuk, flights of stairs, landings, doors)
+are drawn on a layer of their own and composited with a black outline and a
+shadow: outdoors cast to the lower right (the sun sets in the west) plus a
+contact shadow on the road, indoors straight down from the bulb.
 Characters are 24x32 pixels, three sprites each: an upper and a lower
 multicolor sprite (each with its own colour: jacket and jeans, leather
 jacket and trousers) and a hires skin layer over the upper one for the face
 and hands. They are ASCII art in `data/sprites.txt` (`tools/sprites.py`
-writes an enlarged sheet, `shots/sprites.png`). The Zsuk is painted into the
+writes an enlarged sheet, `shots/sprites.png`); the tool adds a black
+outline around each figure and a ground shadow under the feet. The Zsuk is painted into the
 background of U03.
 
 A screen is stored as its collision layer (four links, doors, RLE metatiles,
