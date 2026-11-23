@@ -19,7 +19,7 @@ dosimeter or sound yet.
 Joystick in port 2: left/right walk (up and down stairs too); up climbs a
 ladder, opens a door or jumps (in this order); down climbs down a ladder.
 
-Stairs are the tiles `/` and `\\`: the feet follow their slope. Screens above
+Stairs are the tiles `/` and `\`: the feet follow their slope. Screens above
 each other overlap by one tile row (row 0 of the lower one is row 10 of the
 upper one), so a flight runs on across the edge.
 
