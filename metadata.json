@@ -1,0 +1,10 @@
+{
+  "name": "escape-from-prypjat",
+  "title": "Escape from Prypjat",
+  "author": "Teletype Games",
+  "desc": "An action platformer in the evacuated town: the Zsuk van broke down in the zone, and while its driver waits beside it, you search the streets, the panel houses, the hospital and the funfair for the parts that get you out. Mutant dogs, fish and people, and a dosimeter that keeps ticking.",
+  "site": "https://wiki.teletypegames.org/projects/escape-from-prypjat",
+  "repo": "https://git.teletypegames.org/games/escape-from-prypjat",
+  "license": "MIT",
+  "version": "0.1.0"
+}

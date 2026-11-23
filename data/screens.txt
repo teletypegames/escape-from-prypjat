@@ -1,0 +1,71 @@
+# The city, one block a screen: 20x11 metatiles (keys in tiles.txt).
+# @screen <id> "<name>" left= right= up= down= (a screen id, or -)
+# door <col> -> <screen> <col>   pressing up on the door at <col> leads there
+# The ids follow the city map on the wiki (U = street, P = panel house).
+
+@screen U03 "ZSUK" left=- right=U04 up=- down=-
+......*.........*...
+..*.........*.......
+..............*.....
+....................
+....................
+....................
+....................
+....................
+.......qwe..........
+,,.....asd.....,,...
+%%%%%%%%%%%%%%%%%%%%
+
+@screen U04 "PANELHAZSOR" left=U03 right=U05 up=- down=-
+...*.............*..
+..BBBBBBBBBBB.......
+..BoBBoBBoBBB....*..
+..BBBBBBBBBBB.......
+..BoBBoBBoBBB.......
+..BBBBBBBBBBB.......
+..BoBBoBBoBBB.......
+..BBBBBBBBBBB.......
+..BoBBABBoBBB...,...
+..BBBBDBBBBBB..,,,..
+%%%%%%%%%%%%%%%%%%%%
+door 6 -> P1 2
+
+@screen U05 "PANELHAZSOR" left=U04 right=- up=- down=-
+.......*............
+.................*..
+...*................
+.........BBBBBBBBB..
+.........BoBBoBBoB..
+.........BBBBBBBBB..
+.........BoBBoBBoB..
+....===..BBBBBBBBB..
+.,.......BoBBoBBoB..
+,,,..===.BBBBBBBBB.,
+%%%%%%%%%%%%%%%%%%%%
+
+@screen P1 "LEPCSOHAZ" left=- right=- up=P2 down=-
+###############H####
+#..............H...#
+#..o.......o...H...#
+#====H=============#
+#....H.............#
+#....H....o........#
+#....H.............#
+#=====.======H=====#
+#.A..........H.....#
+#.D..........H.....#
+%%%%%%%%%%%%%%%%%%%%
+door 2 -> U04 6
+
+@screen P2 "2. EMELET" left=- right=- up=- down=P1
+####################
+#..................#
+#..o......o........#
+#..................#
+#..................#
+#.......====.......#
+#..................#
+#..................#
+#..............H...#
+#..............H...#
+#==============H===#

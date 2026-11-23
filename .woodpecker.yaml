@@ -1,0 +1,4 @@
+# The CI pipeline is served by the update server: GET /build/config?platform=c64
+platform: c64
+build: make
+media: d64
