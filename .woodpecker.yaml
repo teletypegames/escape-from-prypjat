@@ -1,4 +1,4 @@
 # The CI pipeline is served by the update server: GET /build/config?platform=c64
 platform: c64
-build: make
+# media: d64 — ACME builds the program, the pipeline writes the disk around it (cc1541).
 media: d64
