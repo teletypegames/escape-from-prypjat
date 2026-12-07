@@ -10,14 +10,18 @@
 ; it rewrites $d021-$d023 at the end of the last line before the
 ; row (in the right border) and $d018 at the very start of the
 ; row's first line, before the VIC fetches its graphics.
-; A char map is RLE: GFX_RUN, count, char repeats; any other
-; byte is a char.
+; The charsets, colours, row table and char maps are the WarpEngine
+; Paint screen set exports gfx/area_<name>.asm (band 1 the upper
+; charset, band 2 the lower one). A char map holds all 25 rows,
+; packed by runs: a byte below $80 is followed by that many plus one
+; chars, a byte b of $80 or more by one char repeated b - $7D times.
 ; -----------------------------------------------------------
 
 COL_TOP    = $0400       ; colour RAM value of every upper char code
 COL_BOTTOM = $0500       ; ... and of every lower char code
 FRAME_LINE = 251         ; the schedule's last entry: the next frame
-GFX_RUN    = $fe         ; char map RLE: GFX_RUN, count, char
+GFX_SKIP   = PLAY_ROW0 * 40  ; char map codes before the painted rows
+GFX_ROWS   = ROWS * 2 + 1    ; the painted rows: 2-24
 
 ; ---- load the area of 'room' unless it is loaded already ----
 !zone area_load
@@ -236,7 +240,7 @@ irq:
         sta RASTER
         jmp $ea81
 
-; ---- draw the painted screen of 'room' (rows 2-23) ----
+; ---- draw the painted screen of 'room' (rows 2-24) ----
 !zone gfx_draw
 gfx_draw:
         ldx room
@@ -248,25 +252,34 @@ gfx_draw:
         sta ptr2
         lda #>(SCREEN + PLAY_ROW0 * 40)
         sta ptr2+1
-        lda #<(ROWS * 2 * 40)
+        lda #<(GFX_ROWS * 40)
         sta t1
-        lda #>(ROWS * 2 * 40)
+        lda #>(GFX_ROWS * 40)
         sta t2
+        lda #GFX_SKIP
+        sta t3
 .next:  ldy #0
         lda (ptr),y
         jsr .advance
-        cmp #GFX_RUN
-        bne .one
+        cmp #$80
+        bcs .run
+        sta t0
+        inc t0
+-       ldy #0
         lda (ptr),y
         jsr .advance
+        jsr .put
+        dec t0
+        bne -
+        beq .check
+.run:   sec
+        sbc #$7d
         sta t0
         lda (ptr),y
         jsr .advance
 -       jsr .put
         dec t0
         bne -
-        beq .check
-.one:   jsr .put
 .check: lda t1
         ora t2
         bne .next
@@ -301,7 +314,7 @@ gfx_draw:
         bpl -
 .done:  inc t1
         lda t1
-        cmp #PLAY_ROW0 + ROWS * 2
+        cmp #PLAY_ROW0 + GFX_ROWS
         bne .row
         rts
 
@@ -311,8 +324,17 @@ gfx_draw:
         inc ptr+1
 +       rts
 
-; store A at (ptr2), step on, count t1/t2 down; keeps A
-.put:   ldy #0
+; skip the first t3 codes, then store A at (ptr2), step on and
+; count t1/t2 down until it is 0; keeps A
+.put:   ldx t3
+        beq +
+        dec t3
+        rts
++       ldx t1
+        bne +
+        ldx t2
+        beq .full
++       ldy #0
         sta (ptr2),y
         inc ptr2
         bne +
@@ -321,7 +343,7 @@ gfx_draw:
         bne +
         dec t2
 +       dec t1
-        rts
+.full:  rts
 
 ; ---- the actors of 'room': the driver beside the Zsuk ----
 !zone actors_place

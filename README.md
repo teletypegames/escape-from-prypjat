@@ -49,8 +49,8 @@ The release is the `.d64` (`.woodpecker.yaml`: `media: d64`, WarpEngine 5.8+).
 | `data/tiles.txt` | the collision metatiles and their flags |
 | `data/screens.txt` | the screens: 20x11 collision tiles, links, doors, props, actors |
 | `tools/mkdata.py` | collision layer -> `gen_screens.asm` |
-| `areas.asm` | the char maps (RLE), the colour of every character and the raster colours of every row of the areas; pulls in the charsets and sprites |
-| `assets_src/*.aseprite` | the charsets of the areas and the sprites: WarpEngine Paint sources |
+| `areas.asm` | tables of the areas and the sprites; pulls in their Paint exports |
+| `assets_src/*.aseprite` | WarpEngine Paint sources: an area a screen set (a frame per screen), the sprites |
 | `gfx/*.asm` | their Paint exports (`warpengine-paint export`), never edited by hand |
 
 The generated `gen_screens.asm` is committed, because the CI builder image has
@@ -74,11 +74,16 @@ jacket and trousers) and a hires skin layer over the upper one for the face
 and hands, with a black outline around each figure and a ground shadow under
 the feet. The Zsuk is painted into the background of U03.
 
-The charsets (`charset_<area>_<half>`) and the sprites (`hero_*`, `driver_*`)
-are indexed `.aseprite` files in `assets_src/`, exported by WarpEngine Paint
-into `gfx/` (`warpengine-paint export`; `warpengine-paint check` must pass,
-the CI runs it too). The char maps and the colour tables in `areas.asm` wait
-for a Paint export of multicolor character screens.
+The areas (`area_street`, `area_panel`: a screen set, one frame a screen,
+160x200 at 2:1) and the sprites (`hero_*`, `driver_*`) are indexed
+`.aseprite` files in `assets_src/`, exported by WarpEngine Paint into `gfx/`
+(`warpengine-paint export`; `warpengine-paint check` must pass, the CI runs
+it too). An area's `we.paint.json` entry holds its bands (rows 0-1 for the
+HUD, the upper charset from code 64 for rows 2-12, the lower one for rows
+13-24) and the background, $D022 and $D023 of every character row; the
+export writes the charsets, the colour of every character, the row table
+and the char map of every screen. Screens of one area share its charsets:
+a new screen is a new frame.
 
 A screen is stored as its collision layer (four links, doors, RLE metatiles,
 about 60 bytes) and its char map (RLE, 600-800 bytes).

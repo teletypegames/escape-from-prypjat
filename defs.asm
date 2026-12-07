@@ -154,6 +154,7 @@ t2        = $22
 old_feet  = $23
 moved     = $24
 dose      = $25          ; dosimeter, 0-80 (bar of 10 chars)
+t3        = $26
 room_left = $28          ; links of the current screen ($ff: none)
 room_right = $29
 room_up   = $2a
