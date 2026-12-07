@@ -1,9 +1,9 @@
 # -----------------------------------------
-# Makefile - Escape from Prypjat (ACME + a .d64)
+# Makefile – C64 project builder (ACME + VICE), released on a .d64
 # -----------------------------------------
 # make            the PRG and the disk image
 # make run        start the disk in VICE (x64sc)
-# make data       regenerate gen_*.asm from data/ (python3, Pillow, numpy)
+# make data       regenerate gen_screens.asm from data/ (python3)
 # make shots      screenshots of every test script (VICE)
 
 PROJECT  = escape-from-prypjat
@@ -14,18 +14,37 @@ PRGNAME  = prypjat
 ASM    = acme
 EMU    = x64sc
 SRC    = main.asm
-SRCS   = $(wildcard *.asm)
+SRCS   = $(wildcard *.asm) $(wildcard gfx/*.asm)
 DATA   = $(wildcard data/*.txt)
-TARGET = $(PROJECT).prg
+TARGET ?= $(PROJECT).prg
 DISK   = $(PROJECT).d64
 SHOTS  = shots
 
+METADATA = $(firstword $(wildcard we.metadata.json metadata.json) we.metadata.json)
+
+UNAME_S := $(shell uname -s)
+
+# CI/CD variables
+VERSION_FILE = .version
+
 all: build
+
+deps:
+ifdef WARPENGINE_DEVCONTAINER
+	@echo "In the dev container: ACME and cc65 are installed already."
+else ifeq ($(UNAME_S),Darwin)
+	@command -v brew >/dev/null 2>&1 || { echo "Homebrew kell ehhez. Telepitsd: https://brew.sh"; exit 1; }
+	brew install acme vice
+else
+	@echo "A 'deps' target csak macOS-en (Darwin) automatikus. Detektalt OS: $(UNAME_S)"
+	@echo "Telepitsd kezzel: acme assembler + VICE emulator (x64sc)."
+	@exit 1
+endif
 
 build: $(DISK)
 
 $(TARGET): $(SRCS)
-	$(ASM) -f cbm -o $@ $(SRC)
+	$(ASM) -f cbm -o $(TARGET) $(SRC)
 
 gen_screens.asm: $(DATA) tools/mkdata.py
 	@if command -v python3 >/dev/null 2>&1; then python3 tools/mkdata.py; \
@@ -51,6 +70,8 @@ $(DISK): $(TARGET)
 run: build
 	$(EMU) -autostart $(DISK)
 
+check: build
+
 # Each test script ends on a screenshot (shots/script<n>.png), and every
 # screen gets one with the hero at the start (shots/screen<n>.png)
 shots: $(SRCS)
@@ -68,9 +89,11 @@ shots: $(SRCS)
 	done
 	ls -l $(SHOTS)/*.png
 
-clear:
-	rm -rf $(TARGET) $(DISK) $(PROJECT)-* $(SHOTS) .version
+clean:
+	rm -rf $(TARGET) $(DISK) $(PROJECT)-* $(SHOTS) $(VERSION_FILE)
 
-rebuild: clear build
+rebuild: clean build
 
-.PHONY: all build data run shots clear rebuild
+rebuildrun: clean build run
+
+.PHONY: all deps build data run check shots clean rebuild rebuildrun
