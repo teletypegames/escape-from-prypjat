@@ -13,19 +13,23 @@
   "exports": {
     "assets_src/charset_panel_bottom.aseprite": {
       "wrapper": "acme",
-      "path": "gfx/charset_panel_bottom.asm"
+      "path": "gfx/charset_panel_bottom.asm",
+      "count": 251
     },
     "assets_src/charset_panel_top.aseprite": {
       "wrapper": "acme",
-      "path": "gfx/charset_panel_top.asm"
+      "path": "gfx/charset_panel_top.asm",
+      "count": 190
     },
     "assets_src/charset_street_bottom.aseprite": {
       "wrapper": "acme",
-      "path": "gfx/charset_street_bottom.asm"
+      "path": "gfx/charset_street_bottom.asm",
+      "count": 251
     },
     "assets_src/charset_street_top.aseprite": {
       "wrapper": "acme",
-      "path": "gfx/charset_street_top.asm"
+      "path": "gfx/charset_street_top.asm",
+      "count": 146
     },
     "assets_src/driver_lower.aseprite": {
       "wrapper": "acme",
