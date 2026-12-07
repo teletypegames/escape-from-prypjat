@@ -29,8 +29,7 @@ upper one), so a flight runs on across the edge.
 make          # escape-from-prypjat.prg and the disk escape-from-prypjat.d64
 make run      # the disk in VICE (x64sc)
 make shots    # screenshots of every screen and test script into shots/
-make data     # regenerate gen_*.asm (python3; the painter also Pillow + numpy:
-              #   python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt)
+make data     # regenerate gen_screens.asm (python3)
 ```
 
 Needs ACME and a disk tool: `cc1541` (the CI builder image) or VICE's `c1541`.
@@ -48,15 +47,13 @@ The release is the `.d64` (`.woodpecker.yaml`: `media: d64`, WarpEngine 5.8+).
 | `hud.asm` | title, place name, dosimeter bar |
 | `script.asm` | recorded joystick for the test scripts (`-DSCRIPT=n`) |
 | `data/tiles.txt` | the collision metatiles and their flags |
-| `data/sprites.txt` | the hero and the driver, frame by frame |
 | `data/screens.txt` | the screens: 20x11 collision tiles, links, doors, props, actors |
 | `tools/mkdata.py` | collision layer -> `gen_screens.asm` |
-| `tools/paint.py` | paints every screen (area themes, tile art, props), fits it to the VIC-II, reduces each area to two charsets -> `gen_gfx.asm`, previews `shots/paint_*.png`; also the sprites |
-| `tools/c64img.py` | the multicolor screen model: per-row colours, one own colour a cell |
-| `tools/sprites.py` | `data/sprites.txt` -> sprite bytes, and the preview sheet |
-| `tools/mockup.py` | the free-hand art mockups (`shots/mockup_*.png`) and shared drawing helpers |
+| `areas.asm` | the char maps (RLE), the colour of every character and the raster colours of every row of the areas; pulls in the charsets and sprites |
+| `assets_src/*.aseprite` | the charsets of the areas and the sprites: WarpEngine Paint sources |
+| `gfx/*.asm` | their Paint exports (`warpengine-paint export`), never edited by hand |
 
-The generated `gen_*.asm` files are committed, because the CI builder image has
+The generated `gen_screens.asm` is committed, because the CI builder image has
 no Python. Graphics changes go in only after a screenshot (`make shots`) was
 approved.
 
@@ -66,20 +63,22 @@ Multicolor character mode. An area (street, panel house) has two charsets: the
 upper one for the sky and skyline (rows 2-12), the lower one for the ground
 (rows 13-23); a raster IRQ switches between them and sets the background and
 both multicolours of every character row, so the sky is a dithered gradient.
-Each cell adds one colour of its own (0-7). The painter draws each screen in
-layers and then merges the rarest, most similar characters until an area fits
-(190 upper, 250 lower); props marked important (signs, the town sign) are kept.
-Objects (props, the building, the Zsuk, flights of stairs, landings, doors)
-are drawn on a layer of their own and composited with a black outline and a
-shadow: outdoors cast to the lower right (the sun sets in the west) plus a
-contact shadow on the road, indoors straight down from the bulb.
+Each character has one colour of its own (0-7). An area fits in 190 upper and
+250 lower characters. Objects (props, the building, the Zsuk, flights of
+stairs, landings, doors) have a black outline and a shadow: outdoors cast to
+the lower right (the sun sets in the west) plus a contact shadow on the road,
+indoors straight down from the bulb.
 Characters are 24x32 pixels, three sprites each: an upper and a lower
 multicolor sprite (each with its own colour: jacket and jeans, leather
 jacket and trousers) and a hires skin layer over the upper one for the face
-and hands. They are ASCII art in `data/sprites.txt` (`tools/sprites.py`
-writes an enlarged sheet, `shots/sprites.png`); the tool adds a black
-outline around each figure and a ground shadow under the feet. The Zsuk is painted into the
-background of U03.
+and hands, with a black outline around each figure and a ground shadow under
+the feet. The Zsuk is painted into the background of U03.
+
+The charsets (`charset_<area>_<half>`) and the sprites (`hero_*`, `driver_*`)
+are indexed `.aseprite` files in `assets_src/`, exported by WarpEngine Paint
+into `gfx/` (`warpengine-paint export`; `warpengine-paint check` must pass,
+the CI runs it too). The char maps and the colour tables in `areas.asm` wait
+for a Paint export of multicolor character screens.
 
 A screen is stored as its collision layer (four links, doors, RLE metatiles,
 about 60 bytes) and its char map (RLE, 600-800 bytes).

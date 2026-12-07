@@ -11,8 +11,10 @@
 ;                      the driver
 ;   hero.asm         - the hero: joystick, physics, ladders, doors
 ;   hud.asm          - the top two rows: title, place, dosimeter
-;   gen_gfx.asm      - charsets, char maps, row colours, sprites
-;                      (tools/paint.py)
+;   areas.asm        - char maps, character and row colours of the
+;                      areas, pulling in the charsets and sprites
+;   gfx/*.asm        - charsets and sprites: WarpEngine Paint exports
+;                      of assets_src/*.aseprite
 ;   gen_screens.asm  - collision, links, doors (tools/mkdata.py)
 ;
 ; Build: make (assembles the PRG, writes the D64)
@@ -179,7 +181,7 @@ copy_pages:
 !source "gfx.asm"
 !source "hero.asm"
 !source "hud.asm"
-!source "gen_gfx.asm"
+!source "areas.asm"
 !source "gen_screens.asm"
 
 room_map:

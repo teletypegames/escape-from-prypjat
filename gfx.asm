@@ -1,5 +1,5 @@
 ; -----------------------------------------------------------
-; gfx.asm - the painted screens (gen_gfx.asm from tools/paint.py)
+; gfx.asm - the painted screens (areas.asm and the gfx/ exports)
 ;
 ; An area (street, panel house) has two multicolor charsets, the
 ; upper one for the character rows above SPLIT_ROW and the lower

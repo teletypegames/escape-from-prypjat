@@ -3,12 +3,53 @@
     "c64": {
       "default": {
         "background": 0,
-        "d022": 0,
-        "d023": 0,
+        "d022": 11,
+        "d023": 12,
         "d025": 0,
-        "d026": 0
+        "d026": 15
       }
     }
   },
-  "exports": {}
+  "exports": {
+    "assets_src/charset_panel_bottom.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/charset_panel_bottom.asm"
+    },
+    "assets_src/charset_panel_top.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/charset_panel_top.asm"
+    },
+    "assets_src/charset_street_bottom.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/charset_street_bottom.asm"
+    },
+    "assets_src/charset_street_top.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/charset_street_top.asm"
+    },
+    "assets_src/driver_lower.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/driver_lower.asm"
+    },
+    "assets_src/driver_skin.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/driver_skin.asm"
+    },
+    "assets_src/driver_upper.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/driver_upper.asm"
+    },
+    "assets_src/hero_lower.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/hero_lower.asm"
+    },
+    "assets_src/hero_skin.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/hero_skin.asm"
+    },
+    "assets_src/hero_upper.aseprite": {
+      "wrapper": "acme",
+      "path": "gfx/hero_upper.asm"
+    }
+  }
 }
