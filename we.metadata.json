@@ -6,5 +6,6 @@
   "site": "https://wiki.teletypegames.org/projects/escape-from-prypjat",
   "repo": "https://git.teletypegames.org/games/escape-from-prypjat",
   "license": "MIT",
+  "category": "game",
   "version": "0.3.0"
 }
